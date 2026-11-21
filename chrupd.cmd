@@ -67,6 +67,9 @@ $cfg = @{
 <# VAR: define releases #>
 <# items[$name] = @{ author, source, url, repository, filemask [alias, no_hash, no_arch, disabled] } #>
 [hashtable]$items = @{
+	<# DISABLED
+	   TODO: change to  https://chromium.googlesource.com/chromium/src
+	#>
 	"Official" = @{
 		enabled	 = $true;
 		author   = "The Chromium Authors";
@@ -75,29 +78,34 @@ $cfg = @{
 		repo     = "https://storage.googleapis.com/chromium-browser-snapshots/Win_x64/";
 		filemask = "mini_installer.exe";
 		alias    = "Chromium";
+		disabled = $true;
 	};
 	"Hibbiki" =	@{
 		enabled  = $true;
 		author   = "Hibbiki";
-		fmt      = "XML";
-		url      = "https://chromium.woolyss.com";
-		repo     = "https://github.com/Hibbiki/chromium-win64/releases/download/";
+		fmt      = "JSON";
+		url      = "https://github.com/Hibbiki/chromium-win64";
+		repo     = "https://api.github.com/repos/Hibbiki/chromium-win64/releases";
 		filemask = "mini_installer.";
 	};
+	<# DISABLED: 2026-11 #>
 	"Marmaduke" = @{
 		author   = "Marmaduke";
-		fmt      = "XML";
-		url      = "https://chromium.woolyss.com";
+		fmt      = "JSON";
+		url      = "";
 		repo     = "https://github.com/macchrome/winchrome/releases/download/";
 		filemask = "mini_installer.exe";
+		disabled  = $true;
 	};
+	<# DISABLED: 2026-11 #>
 	"Ungoogled-Marmaduke" = @{
 		author   = "Marmaduke";
-		fmt      = "XML";
-		url      = "https://chromium.woolyss.com";
+		fmt      = "JSON";
+		url      = "";
 		repo     = "https://github.com/macchrome/winchrome/releases/download/";
 		filemask = "ungoogled_mini_installer.exe";
 		alias    = @( "Ungoogled-Marmaduke", "Ungoogled" );
+		disabled  = $true;
 	};
 	"Ungoogled-Eloston" = @{
 		author   = "Eloston";
