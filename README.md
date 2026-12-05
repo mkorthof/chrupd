@@ -24,8 +24,8 @@ Download and run `chrupd.cmd` or read below for more details.
 
 | Source    | Name                               | Channel         |
 |:----------|:-----------------------------------|:----------------|
-| Official |  [The Chromium Authors](https://www.chromium.org)                | dev             |
-| _GitHub_  |                                                                                           |                 |
+| Official  | [The Chromium Authors](https://www.chromium.org)                | dev             |
+| GitHub    |                                                                                           |                 |
 |           |  **[Hibbiki](https://github.com/Hibbiki)**                                    | **stable**, dev |
 |           |  [Marmaduke](https://github.com/macchrome/winchrome/)                         | stable, dev     |
 |           |  [Ungoogled-Marmaduke](https://github.com/macchrome/winchrome/)               | stable          |
