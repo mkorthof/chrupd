@@ -26,7 +26,7 @@ Download and run `chrupd.cmd` or read below for more details.
 |:----------|:-----------------------------------|:----------------|
 ||||
 ||||
-|           |  `Official` ([The Chromium Authors](https://www.chromium.org))                | dev             |
+| Official |  [The Chromium Authors](https://www.chromium.org)                | dev             |
 ||||
 ||||
 | _GitHub_  |                                                                                           |                 |
