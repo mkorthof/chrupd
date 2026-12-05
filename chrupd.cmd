@@ -294,9 +294,8 @@ $securityProtocols = (@("Tls13", "Tls12", "Tls11", "Tls"))
 }
 
 [string]$noMatchMsg = @"
-Unable to find new version. If settings are correct, it's possible
-the script needs to be updated or there could be an issue with
-the RSS feed from `"chromium.woolyss.com`" or the GitHub REST API.`r`n
+Unable to find new version. If settings are correct, it's possible the script
+needs to be updated or there could be an issue with the GitHub REST API.`r`n
 "@
 
 [hashtable]$archRe = @{
@@ -1832,6 +1831,9 @@ function Read-GhJson ([string]$jsonUrl) {
 					}
 				}
 			}
+                        if (-not $jdataObj.hashAlgo -and $jdataObj.hash.length -eq 40) {
+                                $jdataObj.hashAlgo = "SHA1"
+                        }
 			if ($debug -gt 1) {
 				'jdataObj.urlMatch', 'jdataObj.editorMatch', 'jdataObj.archMatch', 'jdataObj.channelMatch', 'jdataObj.version', 'channel', `
 					'jdataObj.revision', 'jdataObj.date', 'jdataObj.url', 'jdataObj.hashAlgo', 'jdataObj.hash', 'jdataObj.virusTotalUrl', `
