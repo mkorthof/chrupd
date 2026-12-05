@@ -8,7 +8,7 @@
 
 ✅ Needs little to no configuration, but (advanced) options are available
 
-This script uses the RSS feed from <https://chromium.woolyss.com> or GitHub API to download and install the latest Chromium version, if a newer version is available.
+This script uses the GitHub API to download and install the latest Chromium version, if a newer version is available.
 
 Download and run `chrupd.cmd` or read below for more details.
 
@@ -24,7 +24,7 @@ Download and run `chrupd.cmd` or read below for more details.
 
 | Source    | Name                               | Channel         |
 |:----------|:-----------------------------------|:----------------|
-| Official  | [The Chromium Authors](https://www.chromium.org)                | dev             |
+| Official  | [The Chromium Authors](https://www.chromium.org) (disabled)                | dev             |
 | GitHub    |                                                                                           |                 |
 |           |  **[Hibbiki](https://github.com/Hibbiki)**                                    | **stable**, dev |
 |           |  [Marmaduke](https://github.com/macchrome/winchrome/)                         | stable, dev     |
@@ -40,7 +40,7 @@ Download and run `chrupd.cmd` or read below for more details.
 
 \* _Defaults in **bold**_
 
-Make sure the combination of name and channel you pick is correct. You can also use `chrupd.cmd -list`. For more information about versions check [chromium.woolyss.com](https://chromium.woolyss.com/?cut=1&ago=1), it's [feed](https://chromium.woolyss.com/feed/windows-64-bit) and [chromium.org](https://www.chromium.org).
+Make sure the combination of name and channel you pick is correct. You can also use `chrupd.cmd -list`. For more information about versions check [chromiumbuilds.org](https://chromiumbuilds.org/) and [chromium.org](https://www.chromium.org).
 
 Notes:
 
@@ -77,8 +77,7 @@ See [docs/Files.md](/docs/Files.md) for details about all repository files.
 Simple Chromium Updater (chrupd.cmd:20240327)
 ---------------------------------------------
 
-Installs latest available Chromium version
-Checks RSS feed from "chromium.woolyss.com" and GitHub API
+Installs latest available Chromium version by checking GitHub API
 
 USAGE: chrupd.cmd -[name|arch|channel|force] or -[list|crTask|shTask]
 

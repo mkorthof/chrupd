@@ -11,8 +11,7 @@ ENDLOCAL & dir "%~f0.tmp" >nul 2>&1 && move /Y "%~f0" "%~f0.bak" >nul 2>&1 && mo
 	-------------------------------------------------------------------------
 
 .DESCRIPTION
-	Installs latest available Chromium version
-	Checks RSS feed from "chromium.woolyss.com" and GitHub API
+	Installs latest available Chromium version by checking GitHub API
 
 	Downloads, verifies sha/md5 hash and runs installer:
 	default name: "Hibbiki", channel "stable", arch "64bit"
