@@ -654,8 +654,12 @@ function Get-WinVer {
 
 	[bool]$osFound = $false
 	[version]$osVersion = [System.Environment]::OSVersion.Version
-	[int]$osProdType = (Get-CIMInstance Win32_OperatingSystem).ProductType
 	[string]$osFullName = "Unknown Windows Version"
+        try {
+                        [int]$osProdType = (Get-CIMInstance Win32_OperatingSystem).ProductType
+        } catch { $false }
+
+$osProdType
 
 	<# DEBUG: TEST WINVER
 	if ($debug -ge 3) {
@@ -686,7 +690,7 @@ function Get-WinVer {
 	}
 }
 
-[hashtable]$winVerResult = Get-WinVer -osInfo $osObj -tsModeNum $tsMode
+[object]$winVerResult = Get-WinVer -osInfo $osObj -tsModeNum $tsMode
 $tsMode =  $winVerResult.tsMode
 
 <# OPTION: 'list' shows version, name, rss and exits #>
@@ -1811,12 +1815,16 @@ function Read-GhJson ([string]$jsonUrl) {
 			}
 			if ($_.body) {
 				$hashN = if ($jdataObj.hashAlgo) { $hashLen[$jdataObj.hashAlgo] } else { 40 }
-				$hashRe = (".*(?:$($($items[$name].filemask).replace(`".exe`",'(?:.exe)?')))[ :-]*([0-9a-f]{$hashN})")
+				$hashRe1 = (".*(?:$($($items[$name].filemask).replace(`".exe`",'(?:.exe)?')))[ :-]*([0-9a-f]{$hashN})")
+				$hashRe2 = (".*([0-9a-f]{$hashN}) +.*(?:$($items[$name].filemask))(?:exe).*")
 				$vtRe = ("(https://www.virustotal.com[^ ]+)")
 				$script:vtMatch = $false
 				$_.body.Split([Environment]::NewLine) | ForEach-Object {
-					if ($_ -match $hashRe) {
-						$jdataObj.hash = $_ -replace $hashRe, '$1'
+					if ($_ -match $hashRe1) {
+						$jdataObj.hash = $_ -replace $hashRe1, '$1'
+					}
+					if ($_ -match $hashRe2) {
+						$jdataObj.hash = $_ -replace $hashRe2, '$1'
 					}
 					if ($script:vtMatch -eq $false -and $_ -match $vtRe) {
 						$script:vtMatch = $true
