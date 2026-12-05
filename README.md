@@ -14,7 +14,7 @@ Download and run `chrupd.cmd` or read below for more details.
 
 ---
 
-**🗓 Latest version: 20250923 ([CHANGES.md](CHANGES.md))**
+**🗓 Latest version: 20261205 ([CHANGES.md](CHANGES.md))**
 
 ⚠️ NOTE: automatic script updates have been accidentally disabled between v**20240327** and **20250922**. See [below](#-updating-script) to update manually.
 
