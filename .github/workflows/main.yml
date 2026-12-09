@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Run chrupd.ps1 and check log
-        run: |
+        run: |ddd
           copy chrupd.cmd chrupd-test.ps1
-          pwsh.exe .\chrupd-test.ps1 -ignDotSrc 1 > %TEMP%\chrupd.log || true
+          pwsh.exe .\chrupd-test.ps1 -ignDotSrc 1 > "%TEMP%\chrupd.log" 2>&1 || true
           pwsh.exe -Command "Get-Content -Path $env:TEMP\chrupd.log -Tail 4|Select-String -Pattern 'Latest Chromium version already installed|New Chromium version|Done\.'"
       - name: PSScriptAnalyzer
         run: |
