@@ -7,18 +7,18 @@ ENDLOCAL & dir "%~f0.tmp" >nul 2>&1 && move /Y "%~f0" "%~f0.bak" >nul 2>&1 && mo
 <#
 .SYNOPSIS
 	-------------------------------------------------------------------------
-	20261205 MK: Simple Chromium Updater (chrupd.cmd)
+	20261209 MK: Simple Chromium Updater (chrupd.cmd)
 	-------------------------------------------------------------------------
 
 .DESCRIPTION
 	Installs latest available Chromium version by checking GitHub API
 
 	Downloads, verifies sha/md5 hash and runs installer:
-	default name: "Hibbiki", channel "stable", arch "64bit"
+	default name: "Hibbiki", channel "dev", arch "64bit"
 	set options using cli args or under CONFIGURATION in script
 
 .EXAMPLE
-	PS> .\chrupd.ps1 -name Marmaduke -arch 64bit -channel stable [-crTask]
+	PS> .\chrupd.ps1 -name Marmaduke -arch 64bit -channel dev [-crTask]
 #>
 
 <# ------------------------------------------------------------------------- #>
@@ -29,7 +29,7 @@ ENDLOCAL & dir "%~f0.tmp" >nul 2>&1 && move /Y "%~f0" "%~f0.bak" >nul 2>&1 && mo
 <# ------------------------------------------------------------------------- #>
 $cfg = @{
     name     = "Hibbiki";       <# Name of Chromium release (fka "editor")   #>
-    channel  = "stable";        <# dev, stable                               #>
+    channel  = "dev";           <# dev						                 #>
     arch     = "64bit";         <# Architecture: 32bit or 64bit (default)    #>
     log      = $true            <# enable or disable logging <$true|$false>  #>
     cAutoUp  = $true            <# auto update this script <$true|$false>    #>
@@ -317,7 +317,7 @@ if ($MyInvocation.InvocationName -eq '.' -or $MyInvocation.Line -eq '') {
 [object]$_Args = $Args
 [string]$scriptDir = $_Args[0]
 
-<# XXX: Order matters for 'script functions'; keep them on top, before the rest of script #>
+<# XXX: Orde7r matters for 'script functions'; keep them on top, before the rest of script #>
 
 <# SCRIPT FUNC: test var #>
 function script:Test-Variable($v) {
@@ -409,13 +409,13 @@ if ($_Args -iMatch "[-/?]h") {
 	Write-Host "USAGE: $scriptCmd -[name|arch|channel|force] or -[list|crTask|shTask]", "`r`n"
 	Write-Host "`t", "-name    option must be set to a release name:   (default=Hibbiki)"
 	Write-Host "`t`t", " <Official|Hibbiki|Marmaduke|Ungoogled|justclueless|Eloston|RobRich>"
-	Write-Host "`t", "-channel can be set to [stable|dev] (default=stable)"
+	Write-Host "`t", "-channel can be set to [stable|dev] (default=dev)"
 	Write-Host "`t", "-arch    can be set to [64bit|32bit] (default=64bit)", "`r`n"
 	Write-Host "`t", "-list    show available releases and exit"
 	Write-Host "`t", "-crTask  create a daily scheduled task and exit"
 	Write-Host "`t", "-shTask  show scheduled task details and exit"
 	Write-Host "`t", "-force   always (re)install, even if latest version is installed", "`r`n"
-	Write-Host "EXAMPLE: `".\$scriptCmd -name Marmaduke -arch 64bit -channel stable [-crTask]`"", "`r`n"
+	Write-Host "EXAMPLE: `".\$scriptCmd -name Marmaduke -arch 64bit -channel dev [-crTask]`"", "`r`n"
 	Write-Host "NOTES:   Options `"name`" and `"channel`" need an argument (CasE Sensive)"
 	Write-Host "`t", "Try '$scriptCmd -advhelp' for `"advanced`" options", "`r`n"
 	exit 0
@@ -742,8 +742,8 @@ if ($arch -cnotmatch"^(32-bit|64-bit)$") {
 	Write-Msg "Using default architecture (64-bit)"
 }
 if ($channel -cnotmatch"^(stable|dev)$") {
-	$channel = "stable"
-	Write-Msg "Using default channel (`"stable`")"
+	$channel = "dev"
+	Write-Msg "Using default channel (`"dev`")"
 }
 if ($cAutoUp -notmatch "^(0|1)$") {
 	Write-Msg -o warn, tee "Invalid AutoUpdate setting `"$cAutoUp`", must be 0 or 1"
