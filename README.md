@@ -14,33 +14,29 @@ Download and run `chrupd.cmd` or read below for more details.
 
 ---
 
-**🗓 Latest version: 20261205 ([CHANGES.md](CHANGES.md))**
-
+**🗓 Latest version: 20261209 ([CHANGES.md](CHANGES.md))**
+`
 ⚠️ NOTE: automatic script updates have been accidentally disabled between v**20240327** and **20250922**. See [below](#-updating-script) to update manually.
 
 ---
 
 ## ⚙ Chromium Builds
 
-| Source    | Name                               | Channel         |
-|:----------|:-----------------------------------|:----------------|
-| Official  | [The Chromium Authors](https://www.chromium.org) (disabled)                | dev             |
-| GitHub    |                                                                                           |                 |
-|           |  **[Hibbiki](https://github.com/Hibbiki)**                                    | **stable**, dev |
-|           |  [Marmaduke](https://github.com/macchrome/winchrome/)                         | stable, dev     |
-|           |  [Ungoogled-Marmaduke](https://github.com/macchrome/winchrome/)               | stable          |
-|           |  [Ungoogled-Portable](https://github.com/portapps/)                           | stable          |
-|           |  [justclueless](https://github.com/justclueless/chromium-win64)                           | dev             |
-|           |  [Ungoogled-Eloston](https://github.com/ungoogled-software/ungoogled-chromium-windows)    | dev             |
-|           |  [RobRich](https://github.com/RobRich999/Chromium_Clang)                                  | dev             |
-|           |  [thorium](https://github.com/Alex313031/Thorium-Win)                                     | dev             |
-|           |  [thorium-avx2](https://github.com/Alex313031/Thorium-Win-AVX2)                           | dev             |
-|           |  [thorium-legacy](https://github.com/Alex313031/thorium-legacy)                           | dev             |
-|           |  [Supermium](https://github.com/win32ss/supermium)                                        | dev             |
+- **[Hibbiki](https://github.com/Hibbiki)** (default)
+- [Marmaduke](https://github.com/macchrome/winchrome/)
+- [Ungoogled-Marmaduke](https://github.com/macchrome/winchrome/)
+- [Ungoogled-Portable](https://github.com/portapps/)
+- [justclueless](https://github.com/justclueless/chromium-win64)
+- [Ungoogled-Eloston](https://github.com/ungoogled-software/ungoogled-chromium-windows)
+- [RobRich](https://github.com/RobRich999/Chromium_Clang)
+- [thorium](https://github.com/Alex313031/Thorium-Win)
+- [thorium-avx2](https://github.com/Alex313031/Thorium-Win-AVX2)
+- [thorium-legacy](https://github.com/Alex313031/thorium-legacy)
+- [Supermium](https://github.com/win32ss/supermium)
 
-\* _Defaults in **bold**_
+And "Official" build by [The Chromium Authors](https://www.chromium.org) (currently **disabled**)
 
-Make sure the combination of name and channel you pick is correct. You can also use `chrupd.cmd -list`. For more information about versions check [chromiumbuilds.org](https://chromiumbuilds.org/) and [chromium.org](https://www.chromium.org).
+You can also use `chrupd.cmd -list`. For more information about versions check [chromiumbuilds.org](https://chromiumbuilds.org/) and [chromium.org](https://www.chromium.org).
 
 Notes:
 
