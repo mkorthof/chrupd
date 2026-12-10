@@ -9,7 +9,7 @@ on:
 
 defaults:
   run:
-    shell: pwsh.exe
+    shell: pwsh
 
 jobs:
   test:
