@@ -15,7 +15,7 @@ Download and run `chrupd.cmd` or read below for more details.
 ---
 
 **🗓 Latest version: 20261209 ([CHANGES.md](CHANGES.md))**
-`
+
 ⚠️ NOTE: automatic script updates have been accidentally disabled on certain versions of this script. See [below](#-updating-script) to update manually.
 
 ---
@@ -34,9 +34,11 @@ Download and run `chrupd.cmd` or read below for more details.
 - [thorium-legacy](https://github.com/Alex313031/thorium-legacy)
 - [Supermium](https://github.com/win32ss/supermium)
 
-And "Official" build by [The Chromium Authors](https://www.chromium.org) (currently **disabled**)
+(channel "dev" for all)
 
-You can also use `chrupd.cmd -list`. For more information about versions check [chromiumbuilds.org](https://chromiumbuilds.org/) and [chromium.org](https://www.chromium.org).
+Or, use "Chromium" for the Official build by [The Chromium Authors](https://www.chromium.org) (currently **disabled**)
+
+You can also use `chrupd.cmd -list`. For more information about versions check [chromiumbuilds.org](https:1chromiumbuilds.org/) and [chromium.org](https://www.chromium.org).
 
 Notes:
 

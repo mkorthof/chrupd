@@ -29,7 +29,7 @@ ENDLOCAL & dir "%~f0.tmp" >nul 2>&1 && move /Y "%~f0" "%~f0.bak" >nul 2>&1 && mo
 <# ------------------------------------------------------------------------- #>
 $cfg = @{
     name     = "Hibbiki";       <# Name of Chromium release (fka "editor")   #>
-    channel  = "dev";           <# dev						                 #>
+    channel  = "dev";           <# dev, stable				                 #>
     arch     = "64bit";         <# Architecture: 32bit or 64bit (default)    #>
     log      = $true            <# enable or disable logging <$true|$false>  #>
     cAutoUp  = $true            <# auto update this script <$true|$false>    #>
@@ -66,9 +66,7 @@ $cfg = @{
 <# VAR: define releases #>
 <# items[$name] = @{ author, source, url, repository, filemask [alias, no_hash, no_arch, disabled] } #>
 [hashtable]$items = @{
-	<# DISABLED
-	   TODO: change to  https://chromium.googlesource.com/chromium/src
-	#>
+	<# DISABLED: 2026-11 #>
 	"Official" = @{
 		enabled	 = $true;
 		author   = "The Chromium Authors";
@@ -91,7 +89,7 @@ $cfg = @{
 	"Marmaduke" = @{
 		author   = "Marmaduke";
 		fmt      = "JSON";
-		url      = "";
+		url      = "https://github.com/macchrome/winchrome";
 		repo     = "https://github.com/macchrome/winchrome/releases/download/";
 		filemask = "mini_installer.exe";
 		disabled  = $true;
@@ -100,7 +98,7 @@ $cfg = @{
 	"Ungoogled-Marmaduke" = @{
 		author   = "Marmaduke";
 		fmt      = "JSON";
-		url      = "";
+		url      = "https://github.com/macchrome/winchrome";
 		repo     = "https://github.com/macchrome/winchrome/releases/download/";
 		filemask = "ungoogled_mini_installer.exe";
 		alias    = @( "Ungoogled-Marmaduke", "Ungoogled" );
@@ -176,7 +174,7 @@ $cfg = @{
 		no_hash  = $true;
 		disabled = $true;
 	};  #>
-	<# DISABLED: portapps seems no longer updated (dec 24, 2024) #>
+	<# DISABLED: 20241224 portapps seems no longer updated #>
 	"Ungoogled-Portable" = @{
 		author   = "Portapps";
 		fmt      = "XML";
@@ -186,31 +184,13 @@ $cfg = @{
 		alias    = "Ungoogled-Portapps";
 		disabled  = $true;
 	};
-	<# REMOVED: not added to woolyss' rss feed
-	"justclueless" = @{
-		author   = "justclueless";
-		fmt      = "XML";
-		url      = "https://chromium.woolyss.com";
-		repo     = "https://github.com/justclueless/chromium/releases/";
-		filemask = "mini_installer.exe"
-		disabled = $true;
-	};  #>
-	<# REMOVED: discontinued (Mar 29 2022)
+	<# REMOVED: 20220329 discontinued
 	"RobRich" =	@{
 		author   = "RobRich";
 		fmt      = "XML";
 		url      = "https://chromium.woolyss.com";
 		repo     = "https://github.com/RobRich999/Chromium_Clang/releases/download/";
 		filemask = "mini_installer.exe"
-		disabled = $true;
-	};  #>
-	<# REMOVED: chromium-ungoogled from github (before woolyss added it)
-	"Ungoogled-Marmaduke" = @
-		author   = "Marmaduke";
-		fmt      = "JSON";
-		url      = "https://github.com/macchrome/winchrome";
-		repo     = "https://api.github.com/repos/macchrome/winchrome/releases";
-		filemask = "ungoogled_mini_installer.exe";
 		disabled = $true;
 	};  #>
 }
@@ -652,12 +632,10 @@ function Get-WinVer {
 
 	[bool]$osFound = $false
 	[version]$osVersion = [System.Environment]::OSVersion.Version
-	[string]$osFullName = "Unknown Windows Version"
-        try {
-                        [int]$osProdType = (Get-CIMInstance Win32_OperatingSystem).ProductType
-        } catch { $false }
-
-$osProdType
+	[string]$osFullName = "Unknown OS Version"
+	try {
+		[int]$osProdType = (Get-CIMInstance Win32_OperatingSystem).ProductType
+	} catch { $false }
 
 	<# DEBUG: TEST WINVER
 	if ($debug -ge 3) {
@@ -779,7 +757,6 @@ function Split-Script ($content) {
 }
 
 function Update-ChrScript () {
-	return
 	<#
 		.SYNOPSIS
 			Compare date and version, update if available
