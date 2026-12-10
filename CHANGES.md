@@ -2,7 +2,7 @@
 
 See [commits](https://github.com/mkorthof/chrupd/commits/master) or `git log`
 
-**2026-12-05** Update release url's ([#46](https://github.com/mkorthof/chrupd/issues/46), remove woolyss.com
+**2026-12-12** Update release url's ([#46](https://github.com/mkorthof/chrupd/issues/46), remove woolyss.com, change channel to "dev" (**config change**)
 
 **2025-09-22** Fix Hibbiki installer filemask ([#44](https://github.com/mkorthof/chrupd/issues/44), thanks [amoosbr](https://github.com/amoosbr)), add `ignHashWait`, warn about missing Tlsv1.3 support
 
