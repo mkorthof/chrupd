@@ -34,9 +34,9 @@ Download and run `chrupd.cmd` or read below for more details.
 - [thorium-legacy](https://github.com/Alex313031/thorium-legacy)
 - [Supermium](https://github.com/win32ss/supermium)
 
-(channel "dev" for all)
+All of these are "dev" channel.
 
-Or, use "Chromium" for the Official build by [The Chromium Authors](https://www.chromium.org) (currently **disabled**)
+Use "Official" for the build from [The Chromium Authors](https://www.chromium.org) (currently **disabled**).
 
 You can also use `chrupd.cmd -list`. For more information about versions check [chromiumbuilds.org](https:1chromiumbuilds.org/) and [chromium.org](https://www.chromium.org).
 
@@ -99,3 +99,4 @@ NOTES:   Options "name" and "channel" need an argument (CasE Sensive)
 More info about advanced options can be found here: [docs/Options.md](/docs/Options.md)
 
 > _chrupd uses modified code from [http://www.mobzystems.com/code/7-zip-powershell-module/](https://www.mobzystems.com/code/7-zip-powershell-module)_
+>_thanks Woolyss (Jerry) for many many years of uninterrupted service_
