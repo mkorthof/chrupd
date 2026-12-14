@@ -14,7 +14,7 @@ Download and run `chrupd.cmd` or read below for more details.
 
 ---
 
-**🗓 Latest version: 20261209 ([CHANGES.md](CHANGES.md))**
+**🗓 Latest version: 20261214 ([CHANGES.md](CHANGES.md))**
 
 ⚠️ NOTE: automatic script updates have been accidentally disabled on certain versions of this script. See [below](#-updating-script) to update manually.
 
@@ -34,16 +34,15 @@ Download and run `chrupd.cmd` or read below for more details.
 - [thorium-legacy](https://github.com/Alex313031/thorium-legacy)
 - [Supermium](https://github.com/win32ss/supermium)
 
-All of these are "dev" channel.
+All are of these builds are in "**dev**" release channel.
 
-Use "Official" for the build from [The Chromium Authors](https://www.chromium.org) (currently **disabled**).
+Use "Official" for the build from [The Chromium Authors](https://www.chromium.org) in the "**snapshot**" channel.
 
-You can also use `chrupd.cmd -list`. For more information about versions check [chromiumbuilds.org](https:1chromiumbuilds.org/) and [chromium.org](https://www.chromium.org).
+You can also use `chrupd.cmd -list`. For more information about versions check [chromium.org](https://www.chromium.org) and [chromiumbuilds.org](https:1chromiumbuilds.org/).
 
 Notes:
 
-- using `-name Ungoogled` also works (alias for Ungoogled-Marmaduke)
-- for the builds from chromium.org use `Official`
+- using `-name Ungoogled` also works, it's an alias for 'Ungoogled-Marmaduke'
 - some authors release archive files instead of installers, for more info see [docs/Files.md](/docs/Files.md#archives)
 
 ## ⏰ Scheduled Task
@@ -72,31 +71,30 @@ See [docs/Files.md](/docs/Files.md) for details about all repository files.
 
 ```text
 
-Simple Chromium Updater (chrupd.cmd:20240327)
+Simple Chromium Updater (chrupd.cmd:20261214)
 ---------------------------------------------
 
 Installs latest available Chromium version by checking GitHub API
 
 USAGE: chrupd.cmd -[name|arch|channel|force] or -[list|crTask|shTask]
 
-         -name    option must be set to a release name:   (default=Hibbiki)
+         -name    must be set to a release name:   (default=Hibbiki)
                   <Official|Hibbiki|Marmaduke|Ungoogled|justclueless|Eloston|RobRich>
-         -channel can be set to [stable|dev] (default=stable)
-         -arch    can be set to [64bit|32bit] (default=64bit)
+         -channel may be set to [stable|dev|snapshot] (default=stable)
+         -arch    may be set to [64bit|32bit] (default=64bit)
 
          -list    show available releases and exit
          -crTask  create a daily scheduled task and exit
          -shTask  show scheduled task details and exit
          -force   always (re)install, even if latest version is installed
 
-EXAMPLE: ".\chrupd.cmd -name Marmaduke -arch 64bit -channel stable [-crTask]"
-
-NOTES:   Options "name" and "channel" need an argument (CasE Sensive)
-         Try 'chrupd.cmd -advhelp' for "advanced" options
+EXAMPLE: ".\chrupd.cmd -name Hibbiki"
 
 ```
 
-More info about advanced options can be found here: [docs/Options.md](/docs/Options.md)
+For "advanced" options run `chrupd.cmd -advhelp`. More info can be found here: [docs/Options.md](/docs/Options.md)
+
+--
 
 > - _chrupd uses modified code from [http://www.mobzystems.com/code/7-zip-powershell-module/](https://www.mobzystems.com/code/7-zip-powershell-module)_
 > - _thanks Woolyss (Jerry) for many many years of uninterrupted service_
