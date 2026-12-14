@@ -1,0 +1,724 @@
+{
+  "generated_at": "2026-12-01T05:51:40.631Z",
+  "platform": "windows",
+  "builds": [
+    {
+      "id": "snapshot-win-x86",
+      "project": "chromium-snapshot",
+      "name": "Official Chromium snapshot",
+      "maintainer": "The Chromium Authors",
+      "platform": "windows",
+      "arch": [
+        "x86"
+      ],
+      "channel": "snapshot",
+      "version": "160.0.8195.0",
+      "revision": "1758297",
+      "released": "2026-12-01T02:50:00.957Z",
+      "freshness": "current",
+      "google": "raw",
+      "proprietary_codecs": false,
+      "hevc": false,
+      "widevine": false,
+      "page": "https://chromiumbuilds.org/builds/chromium-snapshot/",
+      "release_notes": "https://storage.googleapis.com/chromium-browser-snapshots/index.html?prefix=Win/1758385/",
+      "downloads": [
+        {
+          "kind": "archive",
+          "label": "Archive (zip)",
+          "filename": "chrome-win.zip",
+          "url": "https://storage.googleapis.com/chromium-browser-snapshots/Win/1758385/chrome-win.zip",
+          "size": 441044453,
+          "arch": "x86"
+        }
+      ]
+    },
+    {
+      "id": "snapshot-win-x64",
+      "project": "chromium-snapshot",
+      "name": "Official Chromium snapshot",
+      "maintainer": "The Chromium Authors",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "snapshot",
+      "version": "160.0.8195.0",
+      "revision": "1758279",
+      "released": "2026-12-01T02:37:56.047Z",
+      "freshness": "current",
+      "google": "raw",
+      "proprietary_codecs": false,
+      "hevc": false,
+      "widevine": false,
+      "page": "https://chromiumbuilds.org/builds/chromium-snapshot/",
+      "release_notes": "https://storage.googleapis.com/chromium-browser-snapshots/index.html?prefix=Win_x64/1758370/",
+      "downloads": [
+        {
+          "kind": "archive",
+          "label": "Archive (zip)",
+          "filename": "chrome-win.zip",
+          "url": "https://storage.googleapis.com/chromium-browser-snapshots/Win_x64/1758370/chrome-win.zip",
+          "size": 491532365,
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "id": "snapshot-win-arm64",
+      "project": "chromium-snapshot",
+      "name": "Official Chromium snapshot",
+      "maintainer": "The Chromium Authors",
+      "platform": "windows",
+      "arch": [
+        "arm64"
+      ],
+      "channel": "snapshot",
+      "version": "160.0.8195.0",
+      "revision": "1757997",
+      "released": "2026-11-30T22:25:52.498Z",
+      "freshness": "current",
+      "google": "raw",
+      "proprietary_codecs": false,
+      "hevc": false,
+      "widevine": false,
+      "page": "https://chromiumbuilds.org/builds/chromium-snapshot/",
+      "release_notes": "https://storage.googleapis.com/chromium-browser-snapshots/index.html?prefix=Win_Arm64/1758119/",
+      "downloads": [
+        {
+          "kind": "archive",
+          "label": "Archive (zip)",
+          "filename": "chrome-win.zip",
+          "url": "https://storage.googleapis.com/chromium-browser-snapshots/Win_Arm64/1758119/chrome-win.zip",
+          "size": 449702104,
+          "arch": "arm64"
+        }
+      ]
+    },
+    {
+      "id": "robrich-windows-x64-avx512",
+      "project": "robrich",
+      "name": "RobRich Chromium (Clang/LLVM)",
+      "maintainer": "RobRich999",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "dev",
+      "version": "159.0.8136.0",
+      "revision": "1732321",
+      "released": "2026-11-01T01:09:21Z",
+      "freshness": "behind",
+      "google": "nosync",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "simd": "avx512",
+      "page": "https://chromiumbuilds.org/builds/robrich/",
+      "release_notes": "https://github.com/RobRich999/Chromium_Clang/releases/tag/v159.0.8136.0-r1732321-win64-avx512",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "mini_installer.exe",
+          "url": "https://github.com/RobRich999/Chromium_Clang/releases/download/v159.0.8136.0-r1732321-win64-avx512/mini_installer.exe",
+          "size": 140699648,
+          "sha256": "c0b5df3175fcba50b2731b64bf5032fbfbff934eea792d389a4cd0e78e45fd7a",
+          "arch": "x64",
+          "simd": "avx512"
+        },
+        {
+          "kind": "archive",
+          "label": "Archive (zip)",
+          "filename": "chrome.zip",
+          "url": "https://github.com/RobRich999/Chromium_Clang/releases/download/v159.0.8136.0-r1732321-win64-avx512/chrome.zip",
+          "size": 221288050,
+          "sha256": "5d0fae7145bbc4d81122045b9e1d14ed147a6278c1c9e496e9bdefa6f4401d61",
+          "arch": "x64",
+          "simd": "avx512"
+        }
+      ]
+    },
+    {
+      "id": "robrich-windows-x64-avx2",
+      "project": "robrich",
+      "name": "RobRich Chromium (Clang/LLVM)",
+      "maintainer": "RobRich999",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "dev",
+      "version": "159.0.8136.0",
+      "revision": "1732321",
+      "released": "2026-10-31T23:12:13Z",
+      "freshness": "behind",
+      "google": "nosync",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "simd": "avx2",
+      "page": "https://chromiumbuilds.org/builds/robrich/",
+      "release_notes": "https://github.com/RobRich999/Chromium_Clang/releases/tag/v159.0.8136.0-r1732321-win64-avx2",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "mini_installer.exe",
+          "url": "https://github.com/RobRich999/Chromium_Clang/releases/download/v159.0.8136.0-r1732321-win64-avx2/mini_installer.exe",
+          "size": 140593664,
+          "sha256": "6e1b36f38c925bd1f9f08bbf2399d3cac7b2cbf8e30e11b0a8fcaa0a49850e5a",
+          "arch": "x64",
+          "simd": "avx2"
+        },
+        {
+          "kind": "archive",
+          "label": "Archive (zip)",
+          "filename": "chrome.zip",
+          "url": "https://github.com/RobRich999/Chromium_Clang/releases/download/v159.0.8136.0-r1732321-win64-avx2/chrome.zip",
+          "size": 221102655,
+          "sha256": "6d1b30dceb8b88b21e4f0a444e3f53a1e312bc3d8248fff625ef329de1baf02b",
+          "arch": "x64",
+          "simd": "avx2"
+        }
+      ]
+    },
+    {
+      "id": "robrich-windows-x64-avx",
+      "project": "robrich",
+      "name": "RobRich Chromium (Clang/LLVM)",
+      "maintainer": "RobRich999",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "dev",
+      "version": "159.0.8136.0",
+      "revision": "1732321",
+      "released": "2026-10-31T23:50:56Z",
+      "freshness": "behind",
+      "google": "nosync",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "simd": "avx",
+      "page": "https://chromiumbuilds.org/builds/robrich/",
+      "release_notes": "https://github.com/RobRich999/Chromium_Clang/releases/tag/v159.0.8136.0-r1732321-win64-avx",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "mini_installer.exe",
+          "url": "https://github.com/RobRich999/Chromium_Clang/releases/download/v159.0.8136.0-r1732321-win64-avx/mini_installer.exe",
+          "size": 138188288,
+          "sha256": "2a3411d822043fbded379742e64f526fc0ccabb0d0686179d01ec485526dd687",
+          "arch": "x64",
+          "simd": "avx"
+        },
+        {
+          "kind": "archive",
+          "label": "Archive (zip)",
+          "filename": "chrome.zip",
+          "url": "https://github.com/RobRich999/Chromium_Clang/releases/download/v159.0.8136.0-r1732321-win64-avx/chrome.zip",
+          "size": 219195217,
+          "sha256": "d241ea7b4d127e30c34ba0e2b968671ac9f1dd8bf17c505e29ad7104477d82e2",
+          "arch": "x64",
+          "simd": "avx"
+        }
+      ]
+    },
+    {
+      "id": "hibbiki-windows-x64",
+      "project": "hibbiki",
+      "name": "Hibbiki Chromium",
+      "maintainer": "Hibbiki",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "stable",
+      "version": "158.0.8127.89",
+      "revision": "1727472",
+      "released": "2026-11-25T00:33:33Z",
+      "freshness": "current",
+      "google": "sync",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "page": "https://chromiumbuilds.org/builds/hibbiki/",
+      "release_notes": "https://github.com/Hibbiki/chromium-win64/releases/tag/v158.0.8127.89-r1727472",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "mini_installer.exe",
+          "url": "https://github.com/Hibbiki/chromium-win64/releases/download/v158.0.8127.89-r1727472/mini_installer.exe",
+          "size": 133618176,
+          "sha256": "3b1479e0caf4c664af318b0bb43a6b1cea53bf91548af2b2d1e7f871c47d582a",
+          "arch": "x64"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (7z)",
+          "filename": "chrome.7z",
+          "url": "https://github.com/Hibbiki/chromium-win64/releases/download/v158.0.8127.89-r1727472/chrome.7z",
+          "size": 458401321,
+          "sha256": "30793da724186e3f3eb5114c840677ccf1a95cd85cac3cecb35c7addf11c7c3a",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "id": "ungoogled-chromium-windows-arm64",
+      "project": "ungoogled-chromium",
+      "name": "ungoogled-chromium",
+      "maintainer": "ungoogled-software",
+      "platform": "windows",
+      "arch": [
+        "arm64"
+      ],
+      "channel": "stable",
+      "version": "158.0.8127.88",
+      "released": "2026-11-27T16:21:58Z",
+      "freshness": "current",
+      "google": "ungoogled",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": false,
+      "page": "https://chromiumbuilds.org/builds/ungoogled-chromium/",
+      "release_notes": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/tag/158.0.8127.88-1.1",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "ungoogled-chromium_158.0.8127.88-1.1_installer_arm64.exe",
+          "url": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/download/158.0.8127.88-1.1/ungoogled-chromium_158.0.8127.88-1.1_installer_arm64.exe",
+          "size": 138238976,
+          "sha256": "c5217eb10ae385389ebea4df1c9d92d93834981f823ba386cbc35a3a2fd57279",
+          "arch": "arm64"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (zip)",
+          "filename": "ungoogled-chromium_158.0.8127.88-1.1_windows_arm64.zip",
+          "url": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/download/158.0.8127.88-1.1/ungoogled-chromium_158.0.8127.88-1.1_windows_arm64.zip",
+          "size": 198179015,
+          "sha256": "9b0948a47211a51c44412beda244c8c1f3e6e91964002efd131a2a4d36878e7d",
+          "arch": "arm64"
+        }
+      ]
+    },
+    {
+      "id": "ungoogled-chromium-windows-x64",
+      "project": "ungoogled-chromium",
+      "name": "ungoogled-chromium",
+      "maintainer": "ungoogled-software",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "stable",
+      "version": "158.0.8127.88",
+      "released": "2026-11-27T16:21:58Z",
+      "freshness": "current",
+      "google": "ungoogled",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": false,
+      "page": "https://chromiumbuilds.org/builds/ungoogled-chromium/",
+      "release_notes": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/tag/158.0.8127.88-1.1",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "ungoogled-chromium_158.0.8127.88-1.1_installer_x64.exe",
+          "url": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/download/158.0.8127.88-1.1/ungoogled-chromium_158.0.8127.88-1.1_installer_x64.exe",
+          "size": 132439040,
+          "sha256": "dd4619ec383a9ee097b87f8c1d7deadcb44a0704b7e8e10bed10e1beac4d3c6a",
+          "arch": "x64"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (zip)",
+          "filename": "ungoogled-chromium_158.0.8127.88-1.1_windows_x64.zip",
+          "url": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/download/158.0.8127.88-1.1/ungoogled-chromium_158.0.8127.88-1.1_windows_x64.zip",
+          "size": 204309857,
+          "sha256": "655e039901f3efe9e8b6308397ab9f528ae86617bce844125626d24b82494633",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "id": "ungoogled-chromium-windows-x86",
+      "project": "ungoogled-chromium",
+      "name": "ungoogled-chromium",
+      "maintainer": "ungoogled-software",
+      "platform": "windows",
+      "arch": [
+        "x86"
+      ],
+      "channel": "stable",
+      "version": "158.0.8127.88",
+      "released": "2026-11-27T16:21:58Z",
+      "freshness": "current",
+      "google": "ungoogled",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": false,
+      "page": "https://chromiumbuilds.org/builds/ungoogled-chromium/",
+      "release_notes": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/tag/158.0.8127.88-1.1",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "ungoogled-chromium_158.0.8127.88-1.1_installer_x86.exe",
+          "url": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/download/158.0.8127.88-1.1/ungoogled-chromium_158.0.8127.88-1.1_installer_x86.exe",
+          "size": 123101184,
+          "sha256": "d11d8ee0d4844b98152f0d7e74a284a0d0a20f183f667c1ba196defbc44f4265",
+          "arch": "x86"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (zip)",
+          "filename": "ungoogled-chromium_158.0.8127.88-1.1_windows_x86.zip",
+          "url": "https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/download/158.0.8127.88-1.1/ungoogled-chromium_158.0.8127.88-1.1_windows_x86.zip",
+          "size": 196580135,
+          "sha256": "9f32f1464bc980866e2320457f2301776bd0e7c6c6d7ffa7cbdc96ded382b77e",
+          "arch": "x86"
+        }
+      ]
+    },
+    {
+      "id": "thorium-windows-arm64",
+      "project": "thorium",
+      "name": "Thorium",
+      "maintainer": "Alex313031 and gz83",
+      "platform": "windows",
+      "arch": [
+        "arm64"
+      ],
+      "channel": "stable",
+      "version": "158.0.8127.41",
+      "released": "2026-11-19T09:21:02Z",
+      "freshness": "current",
+      "google": "nosync",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "page": "https://chromiumbuilds.org/builds/thorium/",
+      "release_notes": "https://github.com/gz83/thorium/releases/tag/M158.0.8127.41",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "thorium_ARM64_installer.exe",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_ARM64_installer.exe",
+          "size": 225340928,
+          "sha256": "9baa4b720b0e040e8676e6927cf4dd394a702588d1a46e1f3c394027999c12f9",
+          "arch": "arm64"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (zip)",
+          "filename": "Thorium_ARM64_158.0.8127.41.zip",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_ARM64_158.0.8127.41.zip",
+          "size": 334598867,
+          "sha256": "0a29112eca863bcb863cd20509fe727f8312542f6d312e892d42e95b8bdae823",
+          "arch": "arm64"
+        }
+      ]
+    },
+    {
+      "id": "thorium-windows-x64",
+      "project": "thorium",
+      "name": "Thorium",
+      "maintainer": "Alex313031 and gz83",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "stable",
+      "version": "158.0.8127.41",
+      "released": "2026-11-19T09:21:02Z",
+      "freshness": "current",
+      "google": "nosync",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "page": "https://chromiumbuilds.org/builds/thorium/",
+      "release_notes": "https://github.com/gz83/thorium/releases/tag/M158.0.8127.41",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer (AVX2)",
+          "filename": "thorium_AVX2_mini_installer.exe",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_AVX2_mini_installer.exe",
+          "size": 248421888,
+          "sha256": "4507bbf6c055fc2d9464fae95a3d8f212a5396f2ce17bd96e7866e7cde64a0ae",
+          "arch": "x64",
+          "simd": "avx2"
+        },
+        {
+          "kind": "installer",
+          "label": "Installer (AVX-512)",
+          "filename": "thorium_AVX512_mini_installer.exe",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_AVX512_mini_installer.exe",
+          "size": 248319488,
+          "sha256": "d278801e3ae453dd3d1a7ede702397ed2bf6e7dbb0430586edc9e704d48e62a7",
+          "arch": "x64",
+          "simd": "avx512"
+        },
+        {
+          "kind": "installer",
+          "label": "Installer (AVX)",
+          "filename": "thorium_AVX_mini_installer.exe",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_AVX_mini_installer.exe",
+          "size": 249465856,
+          "sha256": "2ea0cafc35135fbd858f176e42601415fed5211ec307fdcadce51af8adf737af",
+          "arch": "x64",
+          "simd": "avx"
+        },
+        {
+          "kind": "installer",
+          "label": "Installer (SSE3)",
+          "filename": "thorium_SSE3_mini_installer.exe",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_SSE3_mini_installer.exe",
+          "size": 249158656,
+          "sha256": "acda9d49aa0d9adb2965b300c45ab3c4c986ac04ef2463ff52effd0f4436b3af",
+          "arch": "x64",
+          "simd": "sse3"
+        },
+        {
+          "kind": "installer",
+          "label": "Installer (SSE4)",
+          "filename": "thorium_SSE4_mini_installer.exe",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_SSE4_mini_installer.exe",
+          "size": 249261056,
+          "sha256": "0a775fddc91a4c022caca762daa1dad8fe10ee0d6aa09ffb79dfbd2c52ea17e3",
+          "arch": "x64",
+          "simd": "sse4"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (AVX-512)",
+          "filename": "Thorium_AVX512_158.0.8127.41.zip",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_AVX512_158.0.8127.41.zip",
+          "size": 395271090,
+          "sha256": "ce11639f3f828fe8496ebab25b565705ddc9084378d4f6bc0893dbcbf828ece6",
+          "arch": "x64",
+          "simd": "avx512"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (AVX)",
+          "filename": "Thorium_AVX_158.0.8127.41.zip",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_AVX_158.0.8127.41.zip",
+          "size": 397219709,
+          "sha256": "056b852c23894e10600a4cb2286401fc4a49b34984e3957759175bf151799154",
+          "arch": "x64",
+          "simd": "avx"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (AVX2)",
+          "filename": "Thorium_AVX2_158.0.8127.41.zip",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_AVX2_158.0.8127.41.zip",
+          "size": 404433361,
+          "sha256": "e61ac87b3791c2658559a31bc51f937ac0e5ccb4551482de5698ef51137bef27",
+          "arch": "x64",
+          "simd": "avx2"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (SSE3)",
+          "filename": "Thorium_SSE3_158.0.8127.41.zip",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_SSE3_158.0.8127.41.zip",
+          "size": 396435600,
+          "sha256": "9cada5e6eddb242ef09e54dfeecd483dedad3c81b8a6a26a24b06fe31a83de2e",
+          "arch": "x64",
+          "simd": "sse3"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (SSE4)",
+          "filename": "Thorium_SSE4_158.0.8127.41.zip",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_SSE4_158.0.8127.41.zip",
+          "size": 396905242,
+          "sha256": "a22e1f225cfcbdbcc109dd88f8e00769d38f6873926e91d1787bbb86abc4d5ff",
+          "arch": "x64",
+          "simd": "sse4"
+        }
+      ]
+    },
+    {
+      "id": "thorium-windows-x86",
+      "project": "thorium",
+      "name": "Thorium",
+      "maintainer": "Alex313031 and gz83",
+      "platform": "windows",
+      "arch": [
+        "x86"
+      ],
+      "channel": "stable",
+      "version": "158.0.8127.41",
+      "released": "2026-11-19T09:21:02Z",
+      "freshness": "current",
+      "google": "nosync",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "page": "https://chromiumbuilds.org/builds/thorium/",
+      "release_notes": "https://github.com/gz83/thorium/releases/tag/M158.0.8127.41",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer (32-bit, SSE2)",
+          "filename": "thorium_WIN32_SSE2_mini_installer.exe",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_WIN32_SSE2_mini_installer.exe",
+          "size": 219825152,
+          "sha256": "f5e3a85e00adee6d7ac6562cf402c3a996b3215b0e0c61a9cedfd3e750f6e60e",
+          "arch": "x86"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (32-bit, SSE2)",
+          "filename": "Thorium_WIN32_SSE2_158.0.8127.41.zip",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_WIN32_SSE2_158.0.8127.41.zip",
+          "size": 346811831,
+          "sha256": "c3851605386e33f72275a79501f9966084d9cb8dc032693404de21df8d87dbe6",
+          "arch": "x86"
+        }
+      ]
+    },
+    {
+      "id": "marmaduke-windows-x64",
+      "project": "marmaduke-windows",
+      "name": "Marmaduke ungoogled (Windows)",
+      "maintainer": "Marmaduke",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "stable",
+      "version": "156.0.8078.84",
+      "revision": "1706539",
+      "released": "2026-10-31T00:44:34Z",
+      "freshness": "outdated",
+      "google": "ungoogled",
+      "proprietary_codecs": true,
+      "hevc": true,
+      "widevine": true,
+      "page": "https://chromiumbuilds.org/builds/marmaduke-windows/",
+      "release_notes": "https://github.com/macchrome/winchrome/releases/tag/v156.8078.84-M156.0.8078.84-r1706539-Win64",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer",
+          "filename": "156.0.8078.84_ungoogled_mini_installer.exe",
+          "url": "https://github.com/macchrome/winchrome/releases/download/v156.8078.84-M156.0.8078.84-r1706539-Win64/156.0.8078.84_ungoogled_mini_installer.exe",
+          "size": 147509760,
+          "sha256": "3943feca3b4f6ab8b2823a3d343a312d2d41d5eaf150f4b5eea67aa8f0245b2e",
+          "arch": "x64"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (7z)",
+          "filename": "ungoogled-chromium-156.0.8078.84-1_Win64.7z",
+          "url": "https://github.com/macchrome/winchrome/releases/download/v156.8078.84-M156.0.8078.84-r1706539-Win64/ungoogled-chromium-156.0.8078.84-1_Win64.7z",
+          "size": 150669494,
+          "sha256": "629b4a88a0fabf216c3af7f5c8b8de0f19af6888b366b52c61dcabc309d50fb9",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "id": "supermium-windows-x86",
+      "project": "supermium",
+      "name": "Supermium",
+      "maintainer": "win32ss",
+      "platform": "windows",
+      "arch": [
+        "x86"
+      ],
+      "channel": "stable",
+      "version": "150.0.7871.289",
+      "released": "2026-11-18T22:31:04Z",
+      "freshness": "outdated",
+      "google": "sync",
+      "proprietary_codecs": true,
+      "hevc": false,
+      "widevine": true,
+      "page": "https://chromiumbuilds.org/builds/supermium/",
+      "release_notes": "https://github.com/win32ss/supermium/releases/tag/v150-r3",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer (32-bit)",
+          "filename": "supermium_150_32_setup.exe",
+          "url": "https://github.com/win32ss/supermium/releases/download/v150-r3/supermium_150_32_setup.exe",
+          "size": 124299115,
+          "sha256": "3075846a246b478679edeaae54e93478c5461a114ef779d9a459a5e625b30e30",
+          "arch": "x86"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (32-bit)",
+          "filename": "supermium_150_32_nonsetup.zip",
+          "url": "https://github.com/win32ss/supermium/releases/download/v150-r3/supermium_150_32_nonsetup.zip",
+          "size": 165227321,
+          "sha256": "bb1c89a06a698f49e12edf365ce1303ddd9b3ca828a38ed9ff69de00de9967d7",
+          "arch": "x86"
+        }
+      ]
+    },
+    {
+      "id": "supermium-windows-x64",
+      "project": "supermium",
+      "name": "Supermium",
+      "maintainer": "win32ss",
+      "platform": "windows",
+      "arch": [
+        "x64"
+      ],
+      "channel": "stable",
+      "version": "150.0.7871.289",
+      "released": "2026-11-18T22:31:04Z",
+      "freshness": "outdated",
+      "google": "sync",
+      "proprietary_codecs": true,
+      "hevc": false,
+      "widevine": true,
+      "page": "https://chromiumbuilds.org/builds/supermium/",
+      "release_notes": "https://github.com/win32ss/supermium/releases/tag/v150-r3",
+      "downloads": [
+        {
+          "kind": "installer",
+          "label": "Installer (64-bit)",
+          "filename": "supermium_150_64_setup.exe",
+          "url": "https://github.com/win32ss/supermium/releases/download/v150-r3/supermium_150_64_setup.exe",
+          "size": 139779488,
+          "sha256": "408290c620d2f7436d07ce6536b7e9ee2ac04e09ead340f6e3575bd15871c89a",
+          "arch": "x64"
+        },
+        {
+          "kind": "installer",
+          "label": "Installer (Windows 10/11)",
+          "filename": "supermium_150_64_setup_win10_11.exe",
+          "url": "https://github.com/win32ss/supermium/releases/download/v150-r3/supermium_150_64_setup_win10_11.exe",
+          "size": 138835346,
+          "sha256": "d3c84fb547fd22e2cb7741ed3697a9fd608c75038b51adfecbbcc4013bc849d6",
+          "arch": "x64"
+        },
+        {
+          "kind": "portable",
+          "label": "Portable (64-bit)",
+          "filename": "supermium_150_64_nonsetup.zip",
+          "url": "https://github.com/win32ss/supermium/releases/download/v150-r3/supermium_150_64_nonsetup.zip",
+          "size": 188476998,
+          "sha256": "195a44b90690a1b80c473f3d756e80c1e420f02cf18f574f74c89ea40d8582e0",
+          "arch": "x64"
+        }
+      ]
+    }
+  ]
+}
