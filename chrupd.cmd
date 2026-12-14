@@ -7,7 +7,7 @@ ENDLOCAL & dir "%~f0.tmp" >nul 2>&1 && move /Y "%~f0" "%~f0.bak" >nul 2>&1 && mo
 <#
 .SYNOPSIS
 	-------------------------------------------------------------------------
-	20261209 MK: Simple Chromium Updater (chrupd.cmd)
+	20261214 MK: Simple Chromium Updater (chrupd.cmd)
 	-------------------------------------------------------------------------
 
 .DESCRIPTION
@@ -18,7 +18,7 @@ ENDLOCAL & dir "%~f0.tmp" >nul 2>&1 && move /Y "%~f0" "%~f0.bak" >nul 2>&1 && mo
 	set options using cli args or under CONFIGURATION in script
 
 .EXAMPLE
-	PS> .\chrupd.ps1 -name Marmaduke -arch 64bit -channel dev [-crTask]
+	PS> .\chrupd.ps1 -name Hibbiki
 #>
 
 <# ------------------------------------------------------------------------- #>
@@ -65,17 +65,29 @@ $cfg = @{
 
 <# VAR: define releases #>
 <# items[$name] = @{ author, source, url, repository, filemask [alias, no_hash, no_arch, disabled] } #>
+
+<# TODO: add alternatives to get version info, hashes etc
+		 - https://chromium.googlesource.com/chromium/src
+		 - https://storage.googleapis.com/chromium-browser-snapshots/ (xml)
+		 - https://commondatastorage.googleapis.com/chromium-browser-snapshots/Win_x64/LAST_CHANGE
+		   https://commondatastorage.googleapis.com/chromium-browser-snapshots/Win_x64/1768578/chrome-win.zip
+		 - https://download-chromium.appspot.com/
+		 - https://api.github.com/repos/chromium/chromium/tags (gh mirror, no releases)
+		 - https://chromiumbuilds.org/api/v1/windows.json by AmirAgassi (json)
+		 - https://chromiumbuilds.org/feed.xml by AmirAgassi
+#>
+
 [hashtable]$items = @{
-	<# DISABLED: 2026-11 #>
 	"Official" = @{
 		enabled	 = $true;
 		author   = "The Chromium Authors";
-		fmt      = "XML";
-		url      = "https://www.chromium.org";
-		repo     = "https://storage.googleapis.com/chromium-browser-snapshots/Win_x64/";
-		filemask = "mini_installer.exe";
+		fmt      = "JSON";
+		url      = "https://chromiumbuilds.org";
+		repo     = "https://storage.googleapis.com/chromium-browser-snapshots";
+		filemask = "chrome-win.zip";
 		alias    = "Chromium";
-		disabled = $true;
+		no_hash  = $true
+		disable  = $true
 	};
 	"Hibbiki" =	@{
 		enabled  = $true;
@@ -85,24 +97,20 @@ $cfg = @{
 		repo     = "https://api.github.com/repos/Hibbiki/chromium-win64/releases";
 		filemask = "mini_installer.";
 	};
-	<# DISABLED: 2026-11 #>
 	"Marmaduke" = @{
 		author   = "Marmaduke";
 		fmt      = "JSON";
 		url      = "https://github.com/macchrome/winchrome";
-		repo     = "https://github.com/macchrome/winchrome/releases/download/";
+		repo     = "https://api.github.com/repos/macchrome/winchrome/releases";
 		filemask = "mini_installer.exe";
-		disabled  = $true;
 	};
-	<# DISABLED: 2026-11 #>
 	"Ungoogled-Marmaduke" = @{
 		author   = "Marmaduke";
 		fmt      = "JSON";
 		url      = "https://github.com/macchrome/winchrome";
-		repo     = "https://github.com/macchrome/winchrome/releases/download/";
+		repo     = "https://api.github.com/repos/macchrome/winchrome/releases";
 		filemask = "ungoogled_mini_installer.exe";
 		alias    = @( "Ungoogled-Marmaduke", "Ungoogled" );
-		disabled  = $true;
 	};
 	"Ungoogled-Eloston" = @{
 		author   = "Eloston";
@@ -127,6 +135,7 @@ $cfg = @{
 		repo     = "https://api.github.com/repos/RobRich999/Chromium_Clang/releases";
 		filemask = "mini_installer.exe";
 		alias    = "RobRich999";
+		no_hash	 = $true;
 	};
 	"Supermium" = @{
 		author   = "win32ss";
@@ -164,7 +173,16 @@ $cfg = @{
 		filemask = "thorium_.*mini_installer|Thorium_.*\d\d\d";
 		no_hash	 = $true;
 	};
-	<# DISABLED: not updated anymore (2019) #>
+	"Ungoogled-Portable" = @{
+		author   = "Portapps";
+		fmt      = "JSON";
+		url      = "https://github.com/portapps/ungoogled-chromium-portable";
+		repo     = "https://api.github.com/repos/portapps/ungoogled-chromium-portable/releases";
+		filemask = "ungoogled-chromium-";
+		alias    = "Ungoogled-Portapps";
+		no_hash  = $true;
+	};
+	<# DISABLED: 2019 not updated anymore #>
 	"ThumbApps"  = @{
 		author   = "ThumbApps";
 		fmt      = "XML";
@@ -172,25 +190,6 @@ $cfg = @{
 		repo     = "https://netix.dl.sourceforge.net/project/thumbapps/Internet/Chromium/";
 		filemask = "ChromiumPortable_.*_Dev_32_64_bit.paf"
 		no_hash  = $true;
-		disabled = $true;
-	};  #>
-	<# DISABLED: 20241224 portapps seems no longer updated #>
-	"Ungoogled-Portable" = @{
-		author   = "Portapps";
-		fmt      = "XML";
-		url      = "https://chromium.woolyss.com";
-		repo     = "https://github.com/portapps/ungoogled-chromium-portable/releases/";
-		filemask = "ungoogled-chromium-";
-		alias    = "Ungoogled-Portapps";
-		disabled  = $true;
-	};
-	<# REMOVED: 20220329 discontinued
-	"RobRich" =	@{
-		author   = "RobRich";
-		fmt      = "XML";
-		url      = "https://chromium.woolyss.com";
-		repo     = "https://github.com/RobRich999/Chromium_Clang/releases/download/";
-		filemask = "mini_installer.exe"
 		disabled = $true;
 	};  #>
 }
@@ -297,7 +296,7 @@ if ($MyInvocation.InvocationName -eq '.' -or $MyInvocation.Line -eq '') {
 [object]$_Args = $Args
 [string]$scriptDir = $_Args[0]
 
-<# XXX: Orde7r matters for 'script functions'; keep them on top, before the rest of script #>
+<# XXX: Order matters for 'script functions'; keep them on top, before the rest of script #>
 
 <# SCRIPT FUNC: test var #>
 function script:Test-Variable($v) {
@@ -321,16 +320,19 @@ if ( (Test-Variable "scriptDir") -and (&Test-Path -EA 4 -WA 4 $scriptDir)) {
 } else {
 	$scriptDir = ($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath('.\'))
 }
-[string]$logFile = $scriptDir + "\chrupd.log"
+[string]$logFile = Join-Path -Path $scriptDir -ChildPath "chrupd.log"
 [string]$scriptName = "Simple Chromium Updater"
 [string]$scriptCmd = "chrupd.cmd"
-[string]$installLog = "$env:TEMP\chromium_installer.log"
+[string]$installLog = Join-Path -Path $env:TEMP -ChildPath "chromium_installer.log"
 if ($PSCommandPath) {
 	$scriptDir = Split-Path -parent $PSCommandPath
 	$scriptCmd = (Get-Item $PSCommandPath).Name
 } elseif ($MyInvocation.MyCommand.Name) {
 	$scriptDir = Split-Path -parent $MyInvocation.MyCommand.Path
 	$scriptCmd = $MyInvocation.MyCommand.Name
+}
+if ([string]::IsNullOrWhiteSpace($env:TEMP)) {
+    $env:TEMP = [System.IO.Path]::GetTempPath().TrimEnd([System.IO.Path]::DirectorySeparatorChar)
 }
 
 <# VAR: define default values #>
@@ -361,7 +363,8 @@ if ($dotSourced) {
 [string]$tag = ""
 
 <# SET: chrupd script version #>
-[string]$curScriptDate = (Select-String -EA 0 -WA 0 -Pattern "\s20[2-3]\d{5} " "${scriptDir}\${scriptCmd}") -replace '.*\s(20[2-3]\d{5})\s.*', '$1'
+[string]$getScriptDate = (Select-String -EA 0 -WA 0 -Pattern "\s20[2-3]\d{5} " "${scriptDir}\${scriptCmd}") -replace '.*\s(20[2-3]\d{5})\s.*', '$1'
+[string]$curScriptDate = ($getScriptDate -split '\s+')[0]
 if (-not $curScriptDate) {
 	$curScriptDate = "10101010"
 }
@@ -384,20 +387,17 @@ if ($_Args -iMatch "[-/?]h") {
 	$_Header = ("{0} ({1}:{2})" -f "$scriptName", "$scriptCmd", "$curScriptDate")
 	Write-Host "`r`n$_Header"
 	Write-Host ("-" * $_Header.Length)"`r`n"
-	Write-Host "Installs latest available Chromium version"
-	Write-Host "Checks RSS feed from `"chromium.woolyss.com`" and GitHub API", "`r`n"
+	Write-Host "Installs latest available Chromium version using GitHUb API"
 	Write-Host "USAGE: $scriptCmd -[name|arch|channel|force] or -[list|crTask|shTask]", "`r`n"
-	Write-Host "`t", "-name    option must be set to a release name:   (default=Hibbiki)"
+	Write-Host "`t", "-name    must be set to a release name:   (default=Hibbiki)"
 	Write-Host "`t`t", " <Official|Hibbiki|Marmaduke|Ungoogled|justclueless|Eloston|RobRich>"
-	Write-Host "`t", "-channel can be set to [stable|dev] (default=dev)"
-	Write-Host "`t", "-arch    can be set to [64bit|32bit] (default=64bit)", "`r`n"
+	Write-Host "`t", "-channel may be set to <stable|dev|snapshot> (default=dev)"
+	Write-Host "`t", "-arch    may be set to [64bit|32bit] (default=64bit)", "`r`n"
 	Write-Host "`t", "-list    show available releases and exit"
 	Write-Host "`t", "-crTask  create a daily scheduled task and exit"
 	Write-Host "`t", "-shTask  show scheduled task details and exit"
 	Write-Host "`t", "-force   always (re)install, even if latest version is installed", "`r`n"
-	Write-Host "EXAMPLE: `".\$scriptCmd -name Marmaduke -arch 64bit -channel dev [-crTask]`"", "`r`n"
-	Write-Host "NOTES:   Options `"name`" and `"channel`" need an argument (CasE Sensive)"
-	Write-Host "`t", "Try '$scriptCmd -advhelp' for `"advanced`" options", "`r`n"
+	Write-Host "EXAMPLE: `".\$scriptCmd -name Hibbiki", "`r`n"
 	exit 0
 }
 
@@ -533,7 +533,7 @@ if (-not (Test-Variable "curVersion")) {
 			$installPath = $_
 		}
 	}
-	$curVersion = (Get-ChildItem $installPath -EA 0 -WA 0 | Where-Object { $_.Name -match "\d\d.\d.\d{4}\.\d{1,3}" } ).Name |
+	$curVersion = (Get-ChildItem $installPath -EA 0 -WA 0 | Where-Object { $_.Name -match "\d\d.\d.\d{4}\.\d{1,3}" }).Name |
 					Sort-Object | Select-Object -Last 1
 }
 
@@ -719,7 +719,7 @@ if ($arch -cnotmatch"^(32-bit|64-bit)$") {
 	$arch = "64-bit"
 	Write-Msg "Using default architecture (64-bit)"
 }
-if ($channel -cnotmatch"^(stable|dev)$") {
+if ($channel -cnotmatch"^(stable|dev|snapshot)$") {
 	$channel = "dev"
 	Write-Msg "Using default channel (`"dev`")"
 }
@@ -797,12 +797,16 @@ function Update-ChrScript () {
 		$localSplit = Split-Script $(Get-Content "${scriptDir}\${scriptCmd}")
 		<# SPLIT: new script content from github #>
 		Write-Msg -o dbg, 1 "Update-ChrScript getting chrupd contents from api.github.com"
-		[pscustomobject]$ghScriptObj = (
-			ConvertFrom-Json(
-				Invoke-WebRequest -UseBasicParsing -TimeoutSec 300 -Uri "$ghApiUrl/contents/chrupd.cmd"
+		if (!$dotSourced -and ($debug -eq 0)) {
+			[pscustomobject]$ghScriptObj = (
+				ConvertFrom-Json(
+					Invoke-WebRequest -UseBasicParsing -TimeoutSec 300 -Uri "$ghApiUrl/contents/chrupd.cmd"
+				)
 			)
-		)
-		$ghScriptContent = [System.Text.Encoding]::UTF8.GetString(([System.Convert]::FromBase64String((($ghScriptObj).content)))) -split "`r?`n"
+			$ghScriptContent = [System.Text.Encoding]::UTF8.GetString(([System.Convert]::FromBase64String((($ghScriptObj).content)))) -split "`r?`n"
+		} else {
+			$ghScriptContent = Get-Content "$scriptCmd"
+		}
 		Write-Msg -o dbg, 1 "Update-ChrScript Split-Script `"`$ghScriptContent`""
 		if ($debug -ge 1) {
 			Split-Script $ghScriptContent | Out-Null
@@ -1350,7 +1354,7 @@ function Invoke-SevenZip ([string]$action, [string]$7zArgs) {
 		exit 1
 	}
 	if ($action -eq "listdir") {
-		[string[]]$result = &$7zBin l $7zArgs
+		[string[]]$result = & "$7zBin" "l" "$7zArgs"
 		[bool]$separatorFound = $false
 		$result | ForEach-Object {
 			if ($_.StartsWith("------------------- ----- ------------ ------------")) {
@@ -1667,9 +1671,8 @@ function Read-RssFeed ([string]$rssFeed, [string]$cdataMethod) {
 					Write-Host "DEBUG: `$i=$i ${_} ="$(Invoke-Expression `$$_)
 				}
 			}
-			<# author/url match & hash check #>
+			<# author/url match #>
 			if ($cdataObj.editorMatch -and $cdataObj.urlMatch) {
-				Test-HashFormat $cdataObj | Out-Null
 				break
 			}
 		}
@@ -1752,8 +1755,6 @@ function Read-GhJson ([string]$jsonUrl) {
 			<# $jdataObj.revision = if ($_.body -match "Revision") { $_.body -replace [Environment]::NewLine, '' -replace '.*Revision ([a-f0-9]+-refs/branch-heads/[0-9]*@{#[0-9]*}).*', '$1' } #>
 
 			<# iterate over assets to get url to download #>
-
-			<# TEST: if arch does not match after checking all assets, download the first file #>
 			if ($noArchMatch) {
 				$urlsNoArchMatch = @()
 			}
@@ -1777,7 +1778,6 @@ function Read-GhJson ([string]$jsonUrl) {
 				}
 			}
 			if (!$jdataObj.archMatch -and $noArchMatch -and $urlsNoArchMatch) {
-				$urlsNoArchMatch
 				$jdataObj.url = $urlsNoArchMatch[0]
 				$jdataObj.urlMatch = $true
 				$jdataObj.archMatch = $true
@@ -1807,9 +1807,9 @@ function Read-GhJson ([string]$jsonUrl) {
 					}
 				}
 			}
-                        if (-not $jdataObj.hashAlgo -and $jdataObj.hash.length -eq 40) {
-                                $jdataObj.hashAlgo = "SHA1"
-                        }
+			if (-not $jdataObj.hashAlgo -and $jdataObj.hash.length -eq 40) {
+					$jdataObj.hashAlgo = "SHA1"
+			}
 			if ($debug -gt 1) {
 				'jdataObj.urlMatch', 'jdataObj.editorMatch', 'jdataObj.archMatch', 'jdataObj.channelMatch', 'jdataObj.version', 'channel', `
 					'jdataObj.revision', 'jdataObj.date', 'jdataObj.url', 'jdataObj.hashAlgo', 'jdataObj.hash', 'jdataObj.virusTotalUrl', `
@@ -1826,7 +1826,119 @@ function Read-GhJson ([string]$jsonUrl) {
 				if ($($items[$name].no_hash) -and (-not $jdataObj.hash)) {
 					$script:ignHash = 1
 				}
-				Test-HashFormat $jdataObj | Out-Null
+				$break = $true
+			}
+			if ($debug -ge 8) {
+				exit
+			}
+			$i++
+			Write-Msg -o dbg, 1 "JSON i=$i break=$break"
+		}
+	}
+	return $jdataObj
+}
+
+function Read-CbJson ([string]$jsonUrl) {
+	<#
+		.SYNOPSIS
+			Extract JSON values from Chromium Builds API
+	#>
+
+	if ($debug -eq 0) {
+		$jdata = (ConvertFrom-Json(Invoke-WebRequest -UseBasicParsing -TimeoutSec 300 -Uri $jsonUrl))
+	} else {
+		<# XXX: for test/debug, use local downloaded file instead of making reqs to github
+		 	this prevents hitting api rate limit
+		 	get first release:
+		 		$jdata = (ConvertFrom-Json(Invoke-WebRequest -UseBasicParsing -TimeoutSec 300 -Uri $jsonUrl))[0]
+		 		$jdata = (Get-Content test\releases.json | ConvertFrom-Json)[0]  #>
+		$jdata = (Get-Content test\data\chromiumbuilds-windows.json | ConvertFrom-Json)
+		Write-Msg -o dbg, 1 "JSON set `$jdata to contents of test\data\chromiumbuilds-windows.json"
+	}
+	$break = $false
+	$jdata.builds | ForEach-Object {
+
+		if (!$break) {
+
+			<# ps object for json data #>
+			$jdataObj = New-Object -Type PSObject -Property @{
+				date            = $null
+				hash            = $null
+				hashAlgo        = $null
+				url             = $null
+				revision        = $null
+				version         = $null
+				virusTotalUrl   = $null
+				titleMatch      = $true
+				editorMatch     = $false
+				archMatch       = $false
+				channelMatch    = $false
+				urlMatch        = $false
+				hashFormatMatch = $false
+				tagMatch		= $true
+			}
+
+			if ($debug -gt 1) {
+				<# Write-Host "DEBUG: JSON contents:`r`n$($jdata)" #>
+				Write-Msg -o dbg, 1 "JSON match author  `$_.maintainer=$($_.maintainer) -> `$items[`$name].author=$($items[$name].author)"
+				#Write-Msg -o dbg, 1 "JSON match urls    `$_.downloads.url     = $($_.downloads.url)"
+				#Write-Msg -o dbg, 1 "                   `$items[`$name].repo   = $($items[$name].repo)/.*"
+			}
+			$jdataObj.editorMatch	= ($_.maintainer -eq $items[$name].author) 
+			$jdataObj.channelMatch 	= ($channel -ieq $_.channel)
+			#$jdataObj.channelMatch	= ($channel -eq "dev")
+			$jdataObj.version		= $_.version
+			$jdataObj.date			= (Get-Date $_.released).ToString("yyyy-MM-dd")
+			<# ([a-f0-9]+-refs/branch-heads/[0-9]*@{#[0-9]*}).* #>
+			<# $jdataObj.revision		= $_.revision #>
+	
+			<# iterate over downloads to get url #>
+			if ($noArchMatch) {
+				$urlsNoArchMatch = @()
+			}
+			foreach($download in $_.downloads) {
+				Write-Msg -o dbg, 1 "JSON downloads foreach"
+				Write-Msg -o dbg, 1 "  `$jdataObj.version=$($jdataObj.version) `$download.filename=$($download.filename) filemask=$($items[$name].filemask)"
+				#Write-Msg -o dbg, 1 "  `$download.url $($download.url)"
+				if ($($download.url -match "$($items[$name].repo)/.*/$($items[$name].filemask)")) {
+					if (($download.arch -match $archRe[$arch]) -or $($items[$name].no_arch)) {
+						write-msg -o dbg, 1 "MATCH"
+						$jdataObj.url = $download.url
+						$jdataObj.hash = $download.sha256
+						$jdataObj.hashAlgo = "sha256"
+						$jdataObj.urlMatch = $true
+						$jdataObj.archMatch = $true
+						break
+					} elseif ($noArchMatch) {
+						$urlsNoArchMatch += $download.url
+						Write-Msg -o dbg, 1 "DEBUG: added `$urlsNoArchMatch=$($download.url)"
+					}
+				}
+			}
+			if (!$jdataObj.archMatch -and $noArchMatch -and $urlsNoArchMatch) {
+				$jdataObj.url = $urlsNoArchMatch[0]
+				$jdataObj.urlMatch = $true
+				$jdataObj.archMatch = $true
+				$items[$name].no_arch = $true
+			}
+			Write-Msg -o dbg, 1 "JSON compare urls  `$jdataObj.url        = $($jdataObj.url) "
+			Write-Msg -o dbg, 1 "                   `$items.[`$name].url   = $($items[$name].repo)/$($jdataObj.revision).*/$($items[$name].filemask)"	
+			if ($debug -gt 1) {
+				'jdataObj.urlMatch', 'jdataObj.editorMatch', 'jdataObj.archMatch', 'jdataObj.channelMatch', 'jdataObj.version', 'channel', `
+					'jdataObj.revision', 'jdataObj.date', 'jdataObj.url', 'jdataObj.hashAlgo', 'jdataObj.hash', 'jdataObj.virusTotalUrl', `
+					'jdataObj.tagMatch', 'jdataObj.revision' |
+				ForEach-Object {
+					Write-Msg -o dbg, 1 "JSON `$i=$i ${_} ="$(Invoke-Expression `$$_)
+				}
+			}
+			<# author/url match and hash check #>
+			if ($jdataObj.editorMatch -and $jdataObj.urlMatch -and $jdataObj.archMatch -and $jdataObj.channelMatch) {
+				if ($items[$name].no_arch) {
+					Write-Msg -o warn, tee "Unable to verify architecture as it's not listed by repository..."
+				}
+				if ($($items[$name].no_hash) -and (-not $jdataObj.hash)) {
+					$script:ignHash = 1
+				}
 				$break = $true
 			}
 			if ($debug -ge 8) {
@@ -1939,24 +2051,33 @@ Write-Msg -o log "$cMsg"
 <#####################################>
 
 [string]$errMsg = "Repository format `"$($items[$name].fmt)`" or URL `"$($items[$name].repo)`" not recognized"
-if ($items[$name].fmt -eq "XML") {
-	$dataObj = Read-RssFeed "https://chromium.woolyss.com/feed/windows-$($arch)" "htmlfile"
-	if (!$dataObj.urlMatch) {
-		Write-Msg -o dbg, 1, Magenta $(("-" * 80))
-		Write-Msg -o dbg, 1, Magenta "No matching url found, trying alternative method..."
-		Write-Msg -o dbg, 1, Magenta $(("-" * 80) + "`r`n")
-		$dataObj = Read-RssFeed "https://chromium.woolyss.com/feed/windows-$($arch)" "regexp"
+
+switch ($($items[$name].fmt)) {
+	'XML' {
+		if ("$($items[$name].url)" -eq "https://chromium.woolyss.com" ) {
+			$dataObj = Read-RssFeed "$($items[$name].url)/feed/windows-$($arch)" "htmlfile"
+			if (!$dataObj.urlMatch) {
+				Write-Msg -o dbg, 1, Magenta $(("-" * 80))
+				Write-Msg -o dbg, 1, Magenta "No matching url found, trying alternative method..."
+				Write-Msg -o dbg, 1, Magenta $(("-" * 80) + "`r`n")
+				$dataObj = Read-RssFeed "$($items[$name].url)feed/windows-$($arch)" "regexp"
+			}
+		}
+		break
 	}
-} elseif ($items[$name].fmt -eq "JSON") {
-	if ("$($items[$name].repo).*" -match "^https://api.github.com" ) {
-		$dataObj = Read-GhJson "$($items[$name].repo)"
-	} else {
+	'JSON' {
+		if ("$($items[$name].repo).*" -match "^https://api.github.com" ) {
+			$dataObj = Read-GhJson "$($items[$name].repo)"
+			break
+		} elseif ("$($items[$name].url)" -eq "https://chromiumbuilds.org" ) {
+			$dataobj = Read-CbJson "$($items[$name].url)/api/v1/windows.json"
+		}
+		break
+	}
+	default {
 		Write-Msg -o err, tee "$errMsg, exiting..."
 		exit 1
 	}
-} else {
-	Write-Msg -o err, tee "$errMsg, exiting..."
-	exit 1
 }
 
 if ($debug -ge 1) {
@@ -1964,6 +2085,10 @@ if ($debug -ge 1) {
 		Write-Msg -o dbg, 1 "postparse ${_} ="$(Invoke-Expression `$$_)
 	}
 	Write-Msg
+}
+
+if ($dataObj.urlMatch) {
+	Test-HashFormat $dataObj | Out-Null
 }
 
 <# SHOW: any issues in parsed result user should see #>
@@ -2032,12 +2157,12 @@ if ($_pcnt -gt 0) {
 if ($debug -gt 2) {
 	$cmdParams = @{ Verbose = $true; WhatIf = $true }
 }
-[string]$saveAsPath = "$env:TEMP\$($items[$name].filemask)"
+[string]$saveAsPath = Join-Path -Path $env:TEMP -ChildPath "$($items[$name].filemask)"
 if ($saveAsPath -notmatch "\.(exe|7z|zip)$") {
-	$saveAsPath = ("{0}\{1}" -f $env:TEMP, $dataObj.url.Substring($dataObj.url.LastIndexOf("/") + 1))
+	$saveAsPath = Join-Path -Path $env:TEMP -ChildPath $dataObj.url.Substring($dataObj.url.LastIndexOf("/") + 1)
 }
 if ( ($dataObj.editorMatch -eq 1) -and ($dataObj.archMatch -eq 1) -and ($dataObj.channelMatch -eq 1) -and ($dataObj.urlMatch -eq 1) -and ($dataObj.hashFormatMatch -eq 1) -and ($dataObj.tagMatch -eq 1) ) {
-	if (($dataObj.url) -and ($dataObj.url -notmatch ".*$curVersion.*")) {
+	if (($dataObj.url) -and ($dataObj.url -notlike "*$curVersion*")) {
 		if (( $(try { [version]('{0}.{1}.{2}' -f $curVersion.split('.')) -gt [version]('{0}.{1}.{2}' -f $dataObj.version.split('.') -replace ('[^0-9.]', '')) } catch { $false }) )) {
 			$_nMsg = "Newer version `"$curVersion`" already installed, skipping `"$($dataObj.version)`""
 			Write-Msg -o tee, err "$_nMsg"
@@ -2082,7 +2207,7 @@ if ( ($dataObj.editorMatch -eq 1) -and ($dataObj.archMatch -eq 1) -and ($dataObj
 [string]$fileHash = (Get-FileHash -Algorithm $dataObj.hashAlgo "$saveAsPath").Hash
 if ($script:ignHash -eq 1) {
 	$dataObj.hash = $fileHash
-	Write-Msg -o tee "Ignoring hash, calc value from downloaded installer: `"$($dataObj.hash)`""
+	Write-Msg -o tee "Ignoring hash. Calculated value from file download: `"$($dataObj.hash)`""
 }
 if (-not ($dataObj.hashAlgo) -or ([string]::IsNullOrWhiteSpace($dataObj.hashAlgo))) {
 	Write-Msg -o err, tee "Hash algorithm is missing, exiting..."
@@ -2163,51 +2288,58 @@ if ((Test-Variable "fileHash") -and ($fileHash -eq $dataObj.hash)) {
 			Write-Msg -o log, Red "Installer logfile: $installLog"
 		}
 	} elseif ($fileFmt -eq "ARCHIVE") {
-		$arcDir = &Invoke-SevenZip "listdir" "$saveAsPath"
-		[string]$lnkTarget = "${extractPath}\${arcDir}\chrome.exe"
-		if ($arcDir) {
-			if ((-not (&Test-Path "${extractPath}\${arcDir}")) -or ($appDir -eq 1)) {
-				$retExtract = &Invoke-SevenZip "extract" "x $saveAsPath -o${extractPath} -y"
-				if (($retExtract -eq 0) -and (&Test-Path "${extractPath}\${$arcDir}")) {
-					<# XXX: for option '-arcdir' move chrome to output dir, e.g. :
-					   		%AppData%\Chromium\Application\<name>\ungoogled-chromium-123.456  #>
-					if ($appDir -eq 1) {
-						$lnkTarget = "${extractPath}\${name}\chrome.exe"
-						if (&Test-Path -pathType Container "${extractPath}\${name}") {
-							Remove-Item @cmdParams -EA 0 -WA 0 -Recurse -Force "${extractPath}\${name}"
+		if ($items[$name].filemask -eq "chrome-win.zip") {
+			$retExtract = &Invoke-SevenZip "extract" "x $saveAsPath -o${extractPath} -y"
+			if ($retExtract -eq 0) {
+				&"${extractPath}\setup.exe"
+			}
+		} else {
+			$arcDir = &Invoke-SevenZip "listdir" "$saveAsPath"
+			[string]$lnkTarget = "${extractPath}\${arcDir}\chrome.exe"
+			if ($arcDir) {
+				if ((-not (&Test-Path "${extractPath}\${arcDir}")) -or ($appDir -eq 1)) {
+					$retExtract = &Invoke-SevenZip "extract" "x $saveAsPath -o${extractPath} -y"
+					if (($retExtract -eq 0) -and (&Test-Path "${extractPath}\${$arcDir}")) {
+						<# XXX: for option '-arcdir' move chrome to output dir, e.g. :
+								%AppData%\Chromium\Application\<name>\ungoogled-chromium-123.456  #>
+						if ($appDir -eq 1) {
+							$lnkTarget = "${extractPath}\${name}\chrome.exe"
+							if (&Test-Path -pathType Container "${extractPath}\${name}") {
+								Remove-Item @cmdParams -EA 0 -WA 0 -Recurse -Force "${extractPath}\${name}"
+							}
+							try {
+								Rename-Item @cmdParams -EA 1 -WA 1 -Force "${extractPath}\${arcDir}" "${extractPath}\${name}"
+							} catch {
+								Write-Msg -o err, tee "Could not move Chromium folder"
+								exit 1
+							}
 						}
-						try {
-							Rename-Item @cmdParams -EA 1 -WA 1 -Force "${extractPath}\${arcDir}" "${extractPath}\${name}"
-						} catch {
-							Write-Msg -o err, tee "Could not move Chromium folder"
-							exit 1
+						$_dMsg = "New Chromium version extracted to `"${extractPath}\${itemDir}`""
+						<# $lnkName = "$env:USERPROFILE\Desktop\Chromium $version.lnk" #>
+						[string]$lnkName = "$env:USERPROFILE\Desktop\Chromium.lnk"
+						Write-Msg -o dbg, 1 "arcDir = `"$arcDir`""
+						Write-Msg -o dbg, 1 "itemDir = `"$itemDir`""
+						Write-Msg -o dbg, 1 "lnkTarget = `"$lnkTarget`""
+						Write-Msg -o dbg, 1 "linkName = `"$lnkName`""
+						$retShortcut = &New-Shortcut -srcExe "$lnkTarget" -srcExeArgs "$srcExeArgs" -dstPath "$lnkName"
+						if (-not $retShortcut) {
+							Write-Msg -o err, tee "Could not create shortcut on Desktop"
+						} else {
+							$_dMsg += " and shortcut created on Desktop"
 						}
-					}
-					$_dMsg = "New Chromium version extracted to `"${extractPath}\${itemDir}`""
-					<# $lnkName = "$env:USERPROFILE\Desktop\Chromium $version.lnk" #>
-					[string]$lnkName = "$env:USERPROFILE\Desktop\Chromium.lnk"
-					Write-Msg -o dbg, 1 "arcDir = `"$arcDir`""
-					Write-Msg -o dbg, 1 "itemDir = `"$itemDir`""
-					Write-Msg -o dbg, 1 "lnkTarget = `"$lnkTarget`""
-					Write-Msg -o dbg, 1 "linkName = `"$lnkName`""
-					$retShortcut = &New-Shortcut -srcExe "$lnkTarget" -srcExeArgs "$srcExeArgs" -dstPath "$lnkName"
-					if (-not $retShortcut) {
-						Write-Msg -o err, tee "Could not create shortcut on Desktop"
+						& $_doneMsg
 					} else {
-						$_dMsg += " and shortcut created on Desktop"
+						Write-Msg -o err, tee "Could not extract `"$saveAsPath`", exiting..."
+						exit 1
 					}
-					& $_doneMsg
 				} else {
-					Write-Msg -o err, tee "Could not extract `"$saveAsPath`", exiting..."
+					Write-Msg -o err, tee "Directory `"${extractPath}\${arcDir}`" already exists, exiting..."
 					exit 1
 				}
 			} else {
-				Write-Msg -o err, tee "Directory `"${extractPath}\${arcDir}`" already exists, exiting..."
+				Write-Msg -o err, tee "No directory to extract found inside archive `"$saveAsPath`", exiting..."
 				exit 1
 			}
-		} else {
-			Write-Msg -o err, tee "No directory to extract found inside archive `"$saveAsPath`", exiting..."
-			exit 1
 		}
 	}
 } else {
