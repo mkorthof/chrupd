@@ -34,9 +34,13 @@ Download and run `chrupd.cmd` or read below for more details.
 - [thorium-legacy](https://github.com/Alex313031/thorium-legacy)
 - [Supermium](https://github.com/win32ss/supermium)
 
-All are of these builds are in "**dev**" release channel.
+All are of these builds are in "**dev**" release channel, e.g.
 
-Use "Official" for the build from [The Chromium Authors](https://www.chromium.org) in the "**snapshot**" channel.
+`chrupd.cmd -name Hibbiki -channel dev`
+
+Use "Official" to install the build archive from [The Chromium Authors](https://www.chromium.org) in the "**snapshot**" channel:
+
+`chrupd.cmd -name Official -channel snapshot`
 
 You can also use `chrupd.cmd -list`. For more information about versions check [chromium.org](https://www.chromium.org) and [chromiumbuilds.org](https:1chromiumbuilds.org/).
 

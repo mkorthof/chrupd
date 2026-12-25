@@ -84,6 +84,10 @@ The folder that was used will be shown and a shortcut will be created on the Des
 
 Related [advanced options](/docs/Options.md) are: `appDir` and `linkArgs`
 
+### Official Build
+
+The Official build snapshot from The Chromium Authors also uses an archive. It's called "chrome-win.zip" and downloaded [here](https://commondatastorage.googleapis.com/chromium-browser-snapshots/index.html) (Win_x64).
+
 ### 7-zip
 
 If '7z.exe' from 7-Zip cannot be found the script will try to automatically download '7za.exe' which is a standalone version of 7-Zip.
