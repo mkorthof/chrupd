@@ -250,7 +250,7 @@ $securityProtocols = (@("Tls13", "Tls12", "Tls11", "Tls"))
 
 <# VAR: define paths to extact and install archives #>
 [object]$archiveInstallPaths = @(
-	"$env:LocalAppData\Chromium\Application",
+	"$env:LOCALAPPDATA\Chromium\Application",
 	"$([Environment]::GetFolderPath('Desktop'))",
 	"$env:USERPROFILE\Desktop",
 	"$env:TEMP"
@@ -1378,9 +1378,10 @@ function Invoke-SevenZip ([string]$action, [string]$7zArgs) {
 		return $dirName
 	} elseif ($action -eq "extract") {
 		Write-Msg -o dbg, 1 "`$p = Start-Process -FilePath `"$7zBin`" -ArgumentList $7zArgs -NoNewWindow -PassThru -Wait"
-		[process]$p = Start-Process -FilePath "$7zBin" -ArgumentList "$7zArgs" -NoNewWindow -PassThru -Wait
+		#[process]$p = Start-Process -FilePath "$7zBin" -ArgumentList "$7zArgs" -NoNewWindow -PassThru -Wait
+		[object]$p = Start-Process -FilePath "$7zBin" -ArgumentList "$7zArgs" -NoNewWindow -PassThru -Wait
 		[intptr]$handle = $p.Handle # cache proc.Handle
-		Write-Msg dbg, 1 "handle=$handle"
+		Write-Msg -o dbg, 1 "handle=$handle"
 		$p.WaitForExit()
 		return $p.ExitCode
 	}
@@ -1551,20 +1552,20 @@ function Set-CdataRegex ([int]$idx, [string]$cdata, [hashtable]$cfg, [hashtable]
 	Write-Msg -o dbg, 2 "Set-CdataRegex `$idx=$idx"
 	<# DEBUG: regex matches - call this scriptblock *after* a '-match' line by using '&matches'
 	$matches = {
-		if ($xml.rss.channel.Item[$i].title -match ".*?(Marmaduke)") {$Matches[1]; $cdataObj.editorMatch = $true}
-		Write-Msg -o dbg,2 "Matches[0], [1] = "; % {$Matches[0]}; % {$Matches[1]}}
+		if ($xml.rss.channel.Item[$i].title -match ".*?(Marmaduke)") ${Matches[1]; $cdataObj.editorMatch = $true}}
+		Write-Msg -o dbg,2 "Matches[0], [1] = "; % ${Matches[0]}; % ${Matches[1]}
 	} #>
 	$cdataObj.titleMatch = $xml.rss.channel.Item[$idx].title -match $items[$name].author
-	$cdataObj.editorMatch = $cdata -match '(?i)' + $channel + '.*?(Editor: <a href="' + $items[$name].url + '/">' + $items[$name].author + '</a>).*(?i)' + $channel
+	$cdataObj.editorMatch = $cdata -match '(?i)' + $channel + '.*?Editor: <a href="https://chromium.woolyss.com/">(' + $items[$name].author + ')</a>.*(?i)' + $channel
 	$cdataObj.archMatch = $cdata -match '(?i)' + $channel + '.*?(architecture: ' + $arch + ').*(?i)' + $channel
-	$cdataObj.channelMatch = $cdata -match '(?i)' + $channel + '.*?(Channel: ' + $channel + ')'
+	$cdataObj.channelMatch = $cdata -match '(?i)' + $channel + '.*?Channel: (' + $channel + ')</li>'
 	$cdataObj.version = $cdata -replace ".*(?i)$($channel).*?Version: ([\d.]+).*", '$1'
 	$cdataObj.revision = $cdata -replace ".*(?i)$($channel).*?Revision: (?:<[^>]+>)?(\d{3}|\d{6,7})<[^>]+>.*", '$1'
 	$cdataObj.date = $cdata -replace ".*(?i)$($channel).*?Date: <abbr title=`"Date format: YYYY-MM-DD`">([\d-]{10})</abbr>.*", '$1'
 	$urlReHtml = ".*?(?i)$($channel).*?Download from.*?repository:.*?<li>"
 	$urlReLink = "$($items[$name].repo)(?:v$($cdataObj.version)-r)?$($cdataObj.revision)(?i:-win$($arch.replace('-bit','')))?/"
 	$urlReFile = "$($items[$name].filemask).*(?:$($cdataObj.version).*\.7z)?"
-	$cdataObj.url = $cdata -replace "${urlReHtml}<a href=`"(${urlReLink}${urlReFile})`">$urlReFile</a>.*", '$1'
+	$cdataObj.url = $cdata -replace "${urlReHtml}.*<a href=`"(${urlReLink}${urlReFile})`">$urlReFile</a>.*", 'x $1 x'
 	$_hash = ($cdata -replace ".*?(?i)$($channel).*?<a href=`"$($cdataObj.url)`">$($cdataObj.url.Split('/')[-1])</a><br />(?:(sha1|md5|sha256): ([0-9a-f]{32}|[0-9a-f]{40}|[0-9a-f]{64})) .*", '$1 $2')
 	if (-not ($_hash -eq $cdata)) {
 		$cdataObj.hashAlgo, $cdataObj.hash = $_hash.split(' ')
@@ -1574,9 +1575,11 @@ function Set-CdataRegex ([int]$idx, [string]$cdata, [hashtable]$cfg, [hashtable]
 		<# if ($(Invoke-Expression `$$var) -eq $cdata) { #>
 		if ($cdataObj.$var -and (-not ([string]::IsNullOrWhiteSpace($cdataObj.$var)))) {
 			if ($cdataObj.$var -eq $cdata) {
-				Write-Msg -o dbg, 1 "Set-CdataRegex `$cdataObj.$var eq $var"
+				Write-Msg -o dbg, 1 "Set-CdataRegex `$cdataObj.$var eq $var -> $($cdataObj.$var)"
 				<# Invoke-Expression ('{0}="{1}"' -f ($var -replace "^", "$"), $null); #>
 				$cdataObj | Add-Member -MemberType NoteProperty -Name $var -Value "" -Force
+			} else {
+				Write-Msg -o dbg, 1 "Set-CdataRegex `$cdataObj.$var neq $var -> $($cdataObj.$var)"
 			}
 		}
 	}
@@ -1788,10 +1791,13 @@ function Read-GhJson ([string]$jsonUrl) {
 			if ($_.body -match "(md5|sha1|sha-1|sha256|sha512)") {
 				$jdataObj.hashAlgo = $_.body -replace [Environment]::NewLine, '' -replace ".*(md5|sha1|sha-1|sha256|sha512)[ :-].*", '$1' -replace "sha-1", "SHA1"
 			}
+			if (-not $jdataObj.hashAlgo) {  #-and $jdataObj.hash.length -eq 40) {
+				$jdataObj.hashAlgo = "SHA1"
+			}
 			if ($_.body) {
-				$hashN = if ($jdataObj.hashAlgo) { $hashLen[$jdataObj.hashAlgo] } else { 40 }
-				$hashRe1 = (".*(?:$($($items[$name].filemask).replace(`".exe`",'(?:.exe)?')))[ :-]*([0-9a-f]{$hashN})")
-				$hashRe2 = (".*([0-9a-f]{$hashN}) +.*(?:$($items[$name].filemask))(?:exe).*")
+				$hashNum =  $hashLen[$jdataObj.hashAlgo]
+				$hashRe1 = (".*(?:$($($items[$name].filemask).replace(`".exe`",'(?:exe|7z|zip)?')))[ :-]*([0-9a-f]{${hashNum}})")
+				$hashRe2 = (".*([0-9a-f]{${hashNum}}) +.*(?:$($items[$name].filemask))(?:exe|7z|zip).*")
 				$vtRe = ("(https://www.virustotal.com[^ ]+)")
 				$script:vtMatch = $false
 				$_.body.Split([Environment]::NewLine) | ForEach-Object {
@@ -1807,9 +1813,6 @@ function Read-GhJson ([string]$jsonUrl) {
 					}
 				}
 			}
-			if (-not $jdataObj.hashAlgo -and $jdataObj.hash.length -eq 40) {
-					$jdataObj.hashAlgo = "SHA1"
-			}
 			if ($debug -gt 1) {
 				'jdataObj.urlMatch', 'jdataObj.editorMatch', 'jdataObj.archMatch', 'jdataObj.channelMatch', 'jdataObj.version', 'channel', `
 					'jdataObj.revision', 'jdataObj.date', 'jdataObj.url', 'jdataObj.hashAlgo', 'jdataObj.hash', 'jdataObj.virusTotalUrl', `
@@ -1818,7 +1821,7 @@ function Read-GhJson ([string]$jsonUrl) {
 					Write-Msg -o dbg, 1 "JSON `$i=$i ${_} ="$(Invoke-Expression `$$_)
 				}
 			}
-			<# author/url match and hash check #>
+			<# author/url match #>
 			if ($jdataObj.editorMatch -and $jdataObj.urlMatch -and $jdataObj.archMatch -and $jdataObj.tagMatch) {
 				if ($items[$name].no_arch) {
 					Write-Msg -o warn, tee "Unable to verify architecture as it's not listed by repository..."
@@ -1931,7 +1934,7 @@ function Read-CbJson ([string]$jsonUrl) {
 					Write-Msg -o dbg, 1 "JSON `$i=$i ${_} ="$(Invoke-Expression `$$_)
 				}
 			}
-			<# author/url match and hash check #>
+			<# author/url match #>
 			if ($jdataObj.editorMatch -and $jdataObj.urlMatch -and $jdataObj.archMatch -and $jdataObj.channelMatch) {
 				if ($items[$name].no_arch) {
 					Write-Msg -o warn, tee "Unable to verify architecture as it's not listed by repository..."
@@ -2068,7 +2071,10 @@ switch ($($items[$name].fmt)) {
 	'JSON' {
 		if ("$($items[$name].repo).*" -match "^https://api.github.com" ) {
 			$dataObj = Read-GhJson "$($items[$name].repo)"
-			break
+			<# TODO: use CB to get add meta data like file hash
+				$cb_dataObj = Read-CbJson "https://chromiumbuilds.org/api/v1/windows.json"
+				...
+			#>
 		} elseif ("$($items[$name].url)" -eq "https://chromiumbuilds.org" ) {
 			$dataobj = Read-CbJson "$($items[$name].url)/api/v1/windows.json"
 		}
@@ -2179,11 +2185,11 @@ if ( ($dataObj.editorMatch -eq 1) -and ($dataObj.archMatch -eq 1) -and ($dataObj
 				Write-Msg -o 1, Yellow ("    saveAsPath=`"$saveAsPath`"`r`n{0}" -f ("-" * 80))
 			} else {
 				if (&Test-Path "$saveAsPath") {
-					Remove-Item @cmdParams "$saveAsPath"
+					#Remove-Item @cmdParams "$saveAsPath"
 				}
 				Write-Msg -o tee "Downloading `"$($dataObj.url)`""
 				Write-Msg -o tee "Saving as: `"$saveAsPath`""
-				Invoke-WebClient $dataObj.url "$saveAsPath"
+				#Invoke-WebClient $dataObj.url "$saveAsPath"
 			}
 		}
 	} else {
@@ -2217,133 +2223,131 @@ if (-not ($dataObj.hash) -or ([string]::IsNullOrWhiteSpace($dataObj.hash))) {
 	Write-Msg -o err, tee "Hash is missing, exiting..."
 	exit 1
 }
-if ((Test-Variable "fileHash") -and ($fileHash -eq $dataObj.hash)) {
-	$_hMsg = "$($dataObj.hashAlgo.ToUpper()) hash matches `"$($dataObj.hash)`""
-	if (Test-Variable "vtApiKey") {
-		Invoke-VirusTotal -apiKey "$vtApiKey" -url "$($dataObj.virusTotalUrl)" -savePath "$saveAsPath" -id "$($fileHash.ToLower())"
-	} else {
-		Write-Msg -o dbg, 1 "VirusTotal API key not found, skipped check"
-	}
-	if ($saveAsPath -match "\.exe$") {
-		[string]$fileFmt = "EXECUTABLE"
-		if ($appDir -eq 1) {
-			Write-Msg -o tee "Not an archive, `"appDir`" setting has not effect"
-		}
-		if ($linkArgs -or $srcExeArgs) {
-			Write-Msg -o tee "Not an archive, `"linkArgs`" setting has not effect"
-		}
-		Write-Msg -o tee "$_hMsg"
-		Write-Msg -o tee "Executing `"$($saveAsPath.Substring($saveAsPath.LastIndexOf("\") + 1))`" "
-	} elseif ($saveAsPath -match "\.(7z|zip)$") {
-		[string]$fileFmt = "ARCHIVE"
-		[string]$extractPath = ""
-		if ($sysLvl -eq 1) {
-			Write-Msg -o tee "Not an executable installer, `"sysLvl`" setting has not effect"
-		}
-		$i = 0
-		foreach ($extractPath in $archiveInstallPaths) {
-			if (($extractPath -ne "") -and (Test-Path -pathType Container -EA 0 -WA 0 $extractPath)) {
-				$i++
-				break
-			}
-		}
-		if ($i -gt 0) {
-			Write-Msg -o tee "Extracting to `"$extractPath`""
-		} else {
-			Write-Msg -o err, tee "Could not find dir to extract to, exiting..."
-			exit 1
-		}
-	}
-	<# TEST: if ($fakeVer -eq 1) { $saveAsPath += "-FakeVer" } #>
-
-	<# print 'ok' message and optional $_dMsg #>
-	[scriptblock]$_doneMsg = {
-		Show-CheckBox $true
-		Write-Msg " Done. "
-		Write-Msg -o Yellow "`r`n${_dMsg}."
-		Write-Msg -o log "Done. $_dMsg"
-	}
-
-	<# handle "executable" (installer exe) and "archive" (7z) #>
-	if ($fileFmt -eq "EXECUTABLE") {
-		[object]$exeArgs = @("--do-not-launch-chrome")
-		if ($sysLvl -eq 1) {
-			$exeArgs += "--system-level"
-			if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
-				Write-Msg -o Yellow "Start this script as Administrator to run installer"
-			}
-		}
-		Write-Msg -o dbg, 1 "`$p = Start-Process -FilePath `"$saveAsPath`" -ArgumentList $exeArgs -Wait -NoNewWindow -PassThru"
-		$p = Start-Process -FilePath "$saveAsPath" -ArgumentList $exeArgs -Wait -NoNewWindow -PassThru
-		if ($p.ExitCode -eq 0) {
-			$_dMsg = "New Chromium version will be used on next app (re)start"
-			& $_doneMsg
-		} else {
-			Write-Msg -o err, tee "Something went wrong while executing installer..."
-			if ($p.ExitCode) {
-				Write-Msg -o err, tee "ExitCode $($p.ExitCode)"
-			}
-		}
-		if (&Test-Path $installLog) {
-			Write-Msg -o log, Red "Installer logfile: $installLog"
-		}
-	} elseif ($fileFmt -eq "ARCHIVE") {
-		if ($items[$name].filemask -eq "chrome-win.zip") {
-			$retExtract = &Invoke-SevenZip "extract" "x $saveAsPath -o${extractPath} -y"
-			if ($retExtract -eq 0) {
-				&"${extractPath}\setup.exe"
-			}
-		} else {
-			$arcDir = &Invoke-SevenZip "listdir" "$saveAsPath"
-			[string]$lnkTarget = "${extractPath}\${arcDir}\chrome.exe"
-			if ($arcDir) {
-				if ((-not (&Test-Path "${extractPath}\${arcDir}")) -or ($appDir -eq 1)) {
-					$retExtract = &Invoke-SevenZip "extract" "x $saveAsPath -o${extractPath} -y"
-					if (($retExtract -eq 0) -and (&Test-Path "${extractPath}\${$arcDir}")) {
-						<# XXX: for option '-arcdir' move chrome to output dir, e.g. :
-								%AppData%\Chromium\Application\<name>\ungoogled-chromium-123.456  #>
-						if ($appDir -eq 1) {
-							$lnkTarget = "${extractPath}\${name}\chrome.exe"
-							if (&Test-Path -pathType Container "${extractPath}\${name}") {
-								Remove-Item @cmdParams -EA 0 -WA 0 -Recurse -Force "${extractPath}\${name}"
-							}
-							try {
-								Rename-Item @cmdParams -EA 1 -WA 1 -Force "${extractPath}\${arcDir}" "${extractPath}\${name}"
-							} catch {
-								Write-Msg -o err, tee "Could not move Chromium folder"
-								exit 1
-							}
-						}
-						$_dMsg = "New Chromium version extracted to `"${extractPath}\${itemDir}`""
-						<# $lnkName = "$env:USERPROFILE\Desktop\Chromium $version.lnk" #>
-						[string]$lnkName = "$env:USERPROFILE\Desktop\Chromium.lnk"
-						Write-Msg -o dbg, 1 "arcDir = `"$arcDir`""
-						Write-Msg -o dbg, 1 "itemDir = `"$itemDir`""
-						Write-Msg -o dbg, 1 "lnkTarget = `"$lnkTarget`""
-						Write-Msg -o dbg, 1 "linkName = `"$lnkName`""
-						$retShortcut = &New-Shortcut -srcExe "$lnkTarget" -srcExeArgs "$srcExeArgs" -dstPath "$lnkName"
-						if (-not $retShortcut) {
-							Write-Msg -o err, tee "Could not create shortcut on Desktop"
-						} else {
-							$_dMsg += " and shortcut created on Desktop"
-						}
-						& $_doneMsg
-					} else {
-						Write-Msg -o err, tee "Could not extract `"$saveAsPath`", exiting..."
-						exit 1
-					}
-				} else {
-					Write-Msg -o err, tee "Directory `"${extractPath}\${arcDir}`" already exists, exiting..."
-					exit 1
-				}
-			} else {
-				Write-Msg -o err, tee "No directory to extract found inside archive `"$saveAsPath`", exiting..."
-				exit 1
-			}
-		}
-	}
-} else {
+if ((Test-Variable "fileHash") -and (-Not $fileHash -eq $dataObj.hash)) {
 	Write-Msg -o err, tee "$($dataObj.hashAlgo.ToUpper()) hash does NOT match: `"$($dataObj.hash.ToUpper())`". Exiting..."
 	exit 1
+}
+if (Test-Variable "vtApiKey") {
+	Invoke-VirusTotal -apiKey "$vtApiKey" -url "$($dataObj.virusTotalUrl)" -savePath "$saveAsPath" -id "$($fileHash.ToLower())"
+} else {
+	Write-Msg -o dbg, 1 "VirusTotal API key not found, skipped check"
+}
+$_hMsg = "$($dataObj.hashAlgo.ToUpper()) hash matches `"$($dataObj.hash)`""
+if ($saveAsPath -match "\.exe$") {
+	[string]$fileFmt = "EXECUTABLE"
+	if ($appDir -eq 1) {
+		Write-Msg -o tee "Not an archive, `"appDir`" setting has not effect"
+	}
+	if ($linkArgs -or $srcExeArgs) {
+		Write-Msg -o tee "Not an archive, `"linkArgs`" setting has not effect"
+	}
+	Write-Msg -o tee "$_hMsg"
+	Write-Msg -o tee "Executing `"$($saveAsPath.Substring($saveAsPath.LastIndexOf("\") + 1))`" "
+} elseif ($saveAsPath -match "\.(7z|zip)$") {
+	[string]$fileFmt = "ARCHIVE"
+	[string]$extractPath = ""
+	if ($sysLvl -eq 1) {
+		Write-Msg -o tee "Not an executable installer, `"sysLvl`" setting has not effect"
+	}
+	$i = 0
+	foreach ($extractPath in $archiveInstallPaths) {
+		if (($extractPath -ne "") -and (Test-Path -pathType Container -EA 0 -WA 0 $extractPath)) {
+			$i++
+			break
+		}
+	}
+	if ($i -gt 0) {
+		Write-Msg -o tee "Extracting to `"$extractPath`""
+	} else {
+		Write-Msg -o err, tee "Could not find dir to extract to, exiting..."
+		exit 1
+	}
+}
+<# TEST: if ($fakeVer -eq 1) { $saveAsPath += "-FakeVer" } #>
+
+<# print 'ok' message and optional $_dMsg #>
+[scriptblock]$_doneMsg = {
+	Show-CheckBox $true
+	Write-Msg " Done. "
+	Write-Msg -o Yellow "`r`n${_dMsg}."
+	Write-Msg -o log "Done. $_dMsg"
+}
+
+<# handle "executable" (installer exe) and "archive" (7z) #>
+if ($fileFmt -eq "EXECUTABLE") {
+	[object]$exeArgs = @("--do-not-launch-chrome")
+	if ($sysLvl -eq 1) {
+		$exeArgs += "--system-level"
+		if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
+			Write-Msg -o Yellow "Start this scriptz as Administrator to run installer"
+		}
+	}
+	Write-Msg -o dbg, 1 "`$p = Start-Process -FilePath `"$saveAsPath`" -ArgumentList $exeArgs -Wait -NoNewWindow -PassThru"
+	$p = Start-Process -FilePath "$saveAsPath" -ArgumentList $exeArgs -Wait -NoNewWindow -PassThru
+	if ($p.ExitCode -eq 0) {
+		$_dMsg = "New Chromium version will be used on next app (re)start"
+		& $_doneMsg
+	} else {
+		Write-Msg -o err, tee "Something went wrong while executing installer..."
+		if ($p.ExitCode) {
+			Write-Msg -o err, tee "ExitCode $($p.ExitCode)"
+		}
+	}
+	if (&Test-Path $installLog) {
+		Write-Msg -o log, Red "Installer logfile: $installLog"
+	}
+} elseif ($fileFmt -eq "ARCHIVE") {
+	if ($items[$name].filemask -eq "chrome-win.zip") {
+		$arcDir = $dataObj.version
+	} else {
+		$arcDir = &Invoke-SevenZip "listdir" "$saveAsPath"
+	}
+	if (-Not $arcDir) {
+		Write-Msg -o err, tee "No directory to extract, exiting..."
+		exit 1
+	}
+	if (((&Test-Path "${extractPath}\${arcDir}")) -and ($appDir -eq 0)) {
+		Write-Msg -o err, tee "Directory `"${extractPath}\${arcDir}`" already exists, exiting..."
+		exit 1
+	}
+	$extractResult = &Invoke-SevenZip "extract" "x $saveAsPath -o${extractPath} -y"
+	if ($items[$name].filemask -eq "chrome-win.zip") {
+		Rename-Item @cmdParams -EA 1 -WA 1 -Force "${extractPath}\chrome-win" "${extractPath}\${arcDir}"
+	}
+	<#if ($LASTEXITCODE -ne 0) { #>
+	if (-Not ($extractResult -eq 0) -or (-Not (&Test-Path "${extractPath}\${arcDir}"))) {
+		Write-Msg -o err, tee "Could not extract `"$saveAsPath`", exiting..."
+		exit 1
+	}
+	[string]$lnkName = "$env:USERPROFILE\Desktop\Chromium.lnk"
+	[string]$lnkTarget = "${extractPath}\${arcDir}\chrome.exe"
+	[string]$_dMsg = "New Chromium version extracted to `"${extractPath}`": `"${arcDir}`""
+	<# XXX: for option '-arcdir' move chrome to output dir, e.g. :
+			$env:OCALAPPDATA\Chromium\Application\<name>\ungoogled-chromium-123.456  #>
+	if ($appDir -eq 1) {
+		$lnkTarget = "${extractPath}\${name}\chrome.exe"
+		if (&Test-Path -pathType Container "${extractPath}\${name}") {
+			Remove-Item @cmdParams -EA 0 -WA 0 -Recurse -Force "${extractPath}\${name}"
+		}
+		try {
+			Rename-Item @cmdParams -EA 1 -WA 1 -Force "${extractPath}\${arcDir}" "${extractPath}\${name}"
+		} catch {
+			Write-Msg -o err, tee "Could not move Chromium folder"
+			exit 1
+		}
+		$_dMsg = "New Chromium version extracted to `"${extractPath}\${name}`""
+	}
+	<# $lnkName = "$env:USERPROFILE\Desktop\Chromium $version.lnk" #>
+	Write-Msg -o dbg, 1 "arcDir = `"$arcDir`""
+	Write-Msg -o dbg, 1 "itemDir = `"$itemDir`""
+	Write-Msg -o dbg, 1 "lnkTarget = `"$lnkTarget`""
+	Write-Msg -o dbg, 1 "linkName = `"$lnkName`""
+	$shortcutResult = &New-Shortcut -srcExe "$lnkTarget" -srcExeArgs "$srcExeArgs" -dstPath "$lnkName"
+	if (-Not $shortcutResult) {
+		Write-Msg -o err, tee "Could not create shortcut on Desktop"
+	} else {
+		$_dMsg += " and shortcut created on Desktop"
+	}
+	& $_doneMsg
 }
 Write-Msg
