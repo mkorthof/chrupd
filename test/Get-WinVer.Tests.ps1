@@ -6,7 +6,7 @@ BeforeAll {
     #>
     . $PSScriptRoot\..\chrupd.ps1 -cAutoUp 0
     if ($env:CI) {
-        $testVer = $(@{osFullName="`"Windows Server 2016`" (10.0.0, Server)"; tsModeName="Normal"; tsMode=1;} | ConvertTo-Json)
+        $testVer = $(@{osFullName="`"Windows Server 2022`" (10.0.20285, Server)"; tsModeName="Normal"; tsMode=1;} | ConvertTo-Json)
     } else {
         $testVer = $(@{osFullName="`"Windows 11`" (10.0.22631, Workstation)"; tsModeName="Normal"; tsMode=1;} | ConvertTo-Json)
     }

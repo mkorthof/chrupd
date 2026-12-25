@@ -50,6 +50,8 @@ BeforeAll {
 
 Describe "cdataHtml" {
 	It "parse cdata using 'htmlfile'" {
+		$channel = "stable"
+		#$debug = 2
 		Set-CdataHtml -idx 0 -cdata $cdata -cfg $cfg -items $items -cdataObj $cdataObj | ConvertTo-Json | Should -Be `
 			$($testCdataObj | ConvertTo-Json)
 	}
