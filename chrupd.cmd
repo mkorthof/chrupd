@@ -1887,14 +1887,14 @@ function Read-CbJson ([string]$jsonUrl) {
 				#Write-Msg -o dbg, 1 "JSON match urls    `$_.downloads.url     = $($_.downloads.url)"
 				#Write-Msg -o dbg, 1 "                   `$items[`$name].repo   = $($items[$name].repo)/.*"
 			}
-			$jdataObj.editorMatch	= ($_.maintainer -eq $items[$name].author) 
+			$jdataObj.editorMatch	= ($_.maintainer -eq $items[$name].author)
 			$jdataObj.channelMatch 	= ($channel -ieq $_.channel)
 			#$jdataObj.channelMatch	= ($channel -eq "dev")
 			$jdataObj.version		= $_.version
 			$jdataObj.date			= (Get-Date $_.released).ToString("yyyy-MM-dd")
 			<# ([a-f0-9]+-refs/branch-heads/[0-9]*@{#[0-9]*}).* #>
 			<# $jdataObj.revision		= $_.revision #>
-	
+
 			<# iterate over downloads to get url #>
 			if ($noArchMatch) {
 				$urlsNoArchMatch = @()
@@ -1925,7 +1925,7 @@ function Read-CbJson ([string]$jsonUrl) {
 				$items[$name].no_arch = $true
 			}
 			Write-Msg -o dbg, 1 "JSON compare urls  `$jdataObj.url        = $($jdataObj.url) "
-			Write-Msg -o dbg, 1 "                   `$items.[`$name].url   = $($items[$name].repo)/$($jdataObj.revision).*/$($items[$name].filemask)"	
+			Write-Msg -o dbg, 1 "                   `$items.[`$name].url   = $($items[$name].repo)/$($jdataObj.revision).*/$($items[$name].filemask)"
 			if ($debug -gt 1) {
 				'jdataObj.urlMatch', 'jdataObj.editorMatch', 'jdataObj.archMatch', 'jdataObj.channelMatch', 'jdataObj.version', 'channel', `
 					'jdataObj.revision', 'jdataObj.date', 'jdataObj.url', 'jdataObj.hashAlgo', 'jdataObj.hash', 'jdataObj.virusTotalUrl', `
